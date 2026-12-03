@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2A4032" />
+  <title>Baduy Forest Honey — Botanical Sanctuary Store</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./baduyforesthoney%20logo.png" />
+  <link rel="apple-touch-icon" href="./baduyforesthoney%20logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sanctuary: { bg:'#F7F5F0', linen:'#EFECE6', sage:'#2A4032', sageLight:'#E3EAE5', moss:'#4A6B56', clay:'#9C5A3C', charcoal:'#262927', muted:'#68706B', border:'#DFDCD4' }
+          },
+          fontFamily: { serif:['Cormorant Garamond','serif'], sans:['Plus Jakarta Sans','sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background:#F7F5F0; color:#262927; font-family:'Plus Jakarta Sans',sans-serif; padding-bottom:74px; }
+    @media (min-width:768px) { body { padding-bottom:0; } }
+    .soft-shadow { box-shadow:0 10px 30px -10px rgba(42,64,50,.08); }
+    .no-scrollbar::-webkit-scrollbar { display:none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="bg-sanctuary-sage text-sanctuary-bg text-[11px] py-2 px-3 text-center">
+    🌿 100% Raw Wild Forest Honey • Suku Baduy Dalam • Halal ID 32110001083581122
+  </div>
+
+  <header class="sticky top-0 z-40 bg-sanctuary-bg/95 backdrop-blur-md border-b border-sanctuary-border">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <img src="./baduyforesthoney%20logo.png" alt="Logo" class="w-10 h-10 rounded-full border border-sanctuary-sage/30 bg-white shrink-0" />
+        <div>
+          <span class="font-serif text-xl font-bold text-sanctuary-sage block leading-none">Baduy Forest</span>
+          <span class="text-[10px] uppercase tracking-wider text-sanctuary-muted font-medium">Raw Wild Honey</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAuthModal()" class="px-3 py-2 rounded-xl border border-sanctuary-border bg-white text-xs font-semibold flex items-center gap-1.5 soft-shadow">
+          <span>👤</span><span id="authBtnText" class="max-w-[72px] truncate">Masuk</span>
+        </button>
+        <button onclick="toggleCart()" class="bg-sanctuary-sage text-white font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 soft-shadow">
+          <span>🛒</span><span id="cartCount" class="bg-white text-sanctuary-sage text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
+        </button>
+      </div>
+    </div>
+    <div id="memberBanner" class="hidden bg-sanctuary-sageLight border-t border-sanctuary-sage/15 px-4 py-1.5 text-center text-xs text-sanctuary-sage font-medium flex items-center justify-center gap-3 flex-wrap">
+      <span id="memberBannerText"></span>
+      <button onclick="clearMembership()" class="underline text-sanctuary-clay font-semibold">Nonaktifkan</button>
+    </div>
+  </header>
+ <section id="top" class="py-10 border-b border-sanctuary-border bg-gradient-to-b from-sanctuary-bg to-sanctuary-linen/60">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-sanctuary-sageLight text-sanctuary-sage text-xs font-semibold">🌱 Panen Lestari Suku Baduy Dalam • Banten</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sanctuary-charcoal leading-tight">Kemurnian Hutan Liar yang Menenangkan Tubuh & Jiwa.</h1>
+        <p class="text-sanctuary-muted text-sm leading-relaxed">Dihasilkan oleh lebah hutan liar dan dipanen tradisional oleh Suku Baduy di hutan terisolasi. Tanpa pemanasan, tanpa campuran, dan teruji lab setiap tahun.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#catalog" class="bg-sanctuary-sage text-white font-semibold px-5 py-3 rounded-xl text-sm soft-shadow">Jelajahi 12 Varian Madu</a>
+          <a href="#membership" class="bg-white border border-sanctuary-border font-semibold px-5 py-3 rounded-xl text-sm">Diskon Member s/d 20%</a>
+        </div>
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-sanctuary-border text-[11px] text-sanctuary-muted">
+          <div><strong class="text-sanctuary-sage block">HALAL INDONESIA</strong>ID 32110001083581122</div>
+          <div><strong class="text-sanctuary-sage block">P-IRT RESMI</strong>Kaca: 1073273011116-27<br/>PET: 2073273021116-27</div>
+          <div><strong class="text-sanctuary-sage block">TERUJI LAB</strong>Shaqee Foods • Bandung</div>
+        </div>
+      </div>
+      <div class="md:col-span-5 space-y-3">
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-5 soft-shadow">
+          <div class="flex justify-between text-[11px]"><span class="px-2.5 py-0.5 rounded-full bg-[#F9EBE8] text-sanctuary-clay font-bold">Red Honey • Manis Alami</span><span class="text-sanctuary-muted">Duku & Durian</span></div>
+          <h3 class="font-serif text-2xl font-bold mt-2">Madu Merah Hutan Liar</h3>
+          <p class="text-xs text-sanctuary-muted mt-1">Rasa manis lembut alami untuk menjaga daya tahan tubuh harian dewasa dan anak-anak.</p>
+        </div>
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-5 soft-shadow">
+          <div class="flex justify-between text-[11px]"><span class="px-2.5 py-0.5 rounded-full bg-sanctuary-sageLight text-sanctuary-sage font-bold">Black Honey • Pahit Alami</span><span class="text-sanctuary-muted">Kiara & Mahoni</span></div>
+          <h3 class="font-serif text-2xl font-bold mt-2">Madu Hitam Pahit Hutan</h3>
+          <p class="text-xs text-sanctuary-muted mt-1">Kaya senyawa alami bunga kiara & mahoni. Efektif untuk pemulihan imunitas & terapi kesehatan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="py-12 max-w-7xl mx-auto px-4 w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-3">
+      <div><span class="text-sanctuary-clay text-xs font-bold uppercase tracking-widest">Katalog Resmi (12 SKU)</span><h2 class="font-serif text-3xl font-bold mt-1">Koleksi Kemasan Kaca & PET</h2></div>
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterProducts('all')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sanctuary-sage text-white" data-filter="all">Semua (12)</button>
+        <button onclick="filterProducts('Kaca')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border" data-filter="Kaca">Kaca (Goni & Rotan)</button>
+        <button onclick="filterProducts('Plastik')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border" data-filter="Plastik">Botol PET</button>
+        <button onclick="filterProducts('Black')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border" data-filter="Black">Black Honey</button>
+        <button onclick="filterProducts('Red')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border" data-filter="Red">Red Honey</button>
+      </div>
+    </div>
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <section id="hampers" class="py-12 bg-sanctuary-linen border-y border-sanctuary-border">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-6"><span class="text-sanctuary-clay text-xs font-bold uppercase tracking-widest">Artisanal Gifting</span><h2 class="font-serif text-3xl font-bold mt-1">Hampers Baduy Forest Honey</h2></div>
+      <div id="hamperGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"></div>
+      <div class="bg-white border border-sanctuary-border rounded-2xl p-5 soft-shadow space-y-3">
+        <div><span class="text-[11px] font-bold uppercase text-sanctuary-sage">✨ Rakit Custom Hampers</span><h3 class="font-serif text-2xl font-bold">Custom Duo Gift Box (2x 280g + Dipper)</h3></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="customJar1" class="px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs"><option>Red Honey 280g</option><option>Black Honey 280g</option></select>
+          <select id="customJar2" class="px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs"><option>Black Honey 280g</option><option>Red Honey 280g</option></select>
+          <input id="customNote" type="text" placeholder="Ucapan kartu (opsional)..." class="px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+        </div>
+        <button onclick="addCustomHamper()" class="w-full sm:w-auto bg-sanctuary-sage text-white text-xs font-semibold px-5 py-3 rounded-xl">+ Tambah Custom (Rp 265.000)</button>
+      </div>
+    </div>
+  </section>
+
+   <section id="membership" class="py-12 max-w-7xl mx-auto px-4">
+    <div class="text-center mb-8"><span class="text-sanctuary-sage text-xs font-bold uppercase tracking-widest">Apiary Club</span><h2 class="font-serif text-3xl font-bold mt-1">Membership & Diskon Otomatis</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white border border-sanctuary-border rounded-2xl p-5 flex flex-col justify-between soft-shadow">
+        <div><span class="text-xs font-bold text-sanctuary-muted">TIER 1 • BULANAN</span><h3 class="font-serif text-2xl font-bold mt-1">Rimba Starter</h3><p class="text-3xl font-bold text-sanctuary-sage mt-2">Diskon 10%</p><ul class="mt-3 space-y-1.5 text-xs text-sanctuary-muted"><li>✓ Potongan 10% seluruh katalog</li><li>✓ Jadwal kirim fleksibel</li></ul></div>
+        <button onclick="setMembership('Rimba Starter',0.10,false)" class="mt-5 w-full py-3 rounded-xl font-semibold text-xs bg-sanctuary-linen text-sanctuary-charcoal">Aktifkan 10% OFF</button>
+      </div>
+      <div class="bg-white border-2 border-sanctuary-sage rounded-2xl p-5 flex flex-col justify-between relative soft-shadow">
+        <span class="absolute -top-3 right-4 bg-sanctuary-sage text-white text-[10px] font-bold px-3 py-1 rounded-full">POPULER</span>
+        <div><span class="text-xs font-bold text-sanctuary-sage">TIER 2 • KELUARGA</span><h3 class="font-serif text-2xl font-bold mt-1">Penjaga Hutan</h3><p class="text-3xl font-bold text-sanctuary-sage mt-2">Diskon 15%</p><ul class="mt-3 space-y-1.5 text-xs text-sanctuary-muted"><li>✓ Potongan 15% madu & hampers</li><li>✓ Gratis ongkir semua kurir</li></ul></div>
+        <button onclick="setMembership('Penjaga Hutan',0.15,true)" class="mt-5 w-full py-3 rounded-xl font-semibold text-xs bg-sanctuary-sage text-white">Aktifkan 15% OFF</button>
+      </div>
+      <div class="bg-white border border-sanctuary-border rounded-2xl p-5 flex flex-col justify-between soft-shadow">
+        <div><span class="text-xs font-bold text-sanctuary-clay">TIER 3 • VIP</span><h3 class="font-serif text-2xl font-bold mt-1">Suku Dalam Patron</h3><p class="text-3xl font-bold text-sanctuary-sage mt-2">Diskon 20%</p><ul class="mt-3 space-y-1.5 text-xs text-sanctuary-muted"><li>✓ Potongan maksimal 20%</li><li>✓ Gratis ongkir & jemput botol</li></ul></div>
+        <button onclick="setMembership('Suku Dalam Patron',0.20,true)" class="mt-5 w-full py-3 rounded-xl font-semibold text-xs bg-sanctuary-linen text-sanctuary-charcoal">Aktifkan 20% OFF</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="circle" class="py-10 bg-sanctuary-sageLight/60 border-t border-sanctuary-border">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="bg-white border border-sanctuary-border rounded-2xl p-5 grid md:grid-cols-12 gap-4 items-center soft-shadow">
+        <div class="md:col-span-8"><span class="text-xs font-bold text-sanctuary-sage">♻️ BADUY CIRCLE • ECO REFILL</span><h3 class="font-serif text-2xl font-bold mt-1">Kembalikan Botol Kaca — Hemat Rp 10.000/Botol</h3><p class="text-xs text-sanctuary-muted mt-1">Berlaku untuk jar 140g/280g & botol rotan 460g/900g.</p></div>
+        <div class="md:col-span-4 bg-sanctuary-bg p-4 rounded-xl border border-sanctuary-border text-center">
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="updateRecycle(-1)" class="w-9 h-9 rounded-lg bg-white border border-sanctuary-border font-bold">−</button>
+            <span id="recycleCount" class="text-xl font-bold text-sanctuary-sage w-8">0</span>
+            <button onclick="updateRecycle(1)" class="w-9 h-9 rounded-lg bg-white border border-sanctuary-border font-bold">+</button>
+          </div>
+          <p id="recycleSaved" class="text-xs text-sanctuary-sage font-semibold mt-2">Potongan Refill: Rp 0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-white border-t border-sanctuary-border py-8 px-4 text-xs text-sanctuary-muted">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-5">
+      <div><strong class="font-serif text-lg text-sanctuary-sage block">Baduy Forest Honey</strong>Shaqee Foods, Bandung • @baduyforesthoney</div>
+      <div><strong class="text-sanctuary-charcoal block">Kurir & Pembayaran</strong>J&T, JNE, GoSend, Shopee Xpress • GoPay, DANA, OVO, ShopeePay, Debit, Transfer Bank</div>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://wa.me/6281321615334" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">WA: 0813-2161-5334</a>
+        <a href="https://shopee.co.id/search?keyword=baduyforest" target="_blank" class="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 font-semibold">Shopee</a>
+        <a href="https://www.tokopedia.com/search?st=shop&q=Baduy%20Forest%20Honey" target="_blank" class="px-3 py-1.5 rounded-xl bg-green-50 border border-green-200 text-green-700 font-semibold">Tokopedia</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-sanctuary-border px-2 py-2 grid grid-cols-5 text-[10px] font-semibold text-sanctuary-muted">
+    <a href="#top" class="flex flex-col items-center"><span>🏠</span>Beranda</a>
+    <a href="#catalog" class="flex flex-col items-center"><span>🍯</span>Katalog</a>
+    <a href="#hampers" class="flex flex-col items-center"><span>🎁</span>Hampers</a>
+    <a href="#membership" class="flex flex-col items-center"><span>🌿</span>Member</a>
+    <button onclick="toggleCart()" class="flex flex-col items-center text-sanctuary-sage relative"><span>🛒</span>Keranjang<span id="mobileCartBadge" class="absolute -top-1 right-3 bg-sanctuary-clay text-white text-[9px] px-1.5 rounded-full">0</span></button>
+  </nav>
+
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 relative soft-shadow">
+      <button onclick="closeAuthModal()" class="absolute top-3 right-3 text-sanctuary-muted font-bold">✕</button>
+      <div class="text-center mb-4"><img src="./baduyforesthoney%20logo.png" class="w-12 h-12 mx-auto rounded-full border mb-1" /><h3 class="font-serif text-2xl font-bold">Akun Baduy Forest</h3></div>
+      <div id="authSignedOutView" class="space-y-3">
+        <button onclick="signInGoogle()" class="w-full py-2.5 rounded-xl border border-sanctuary-border font-semibold text-xs">🔵 Lanjutkan dengan Google</button>
+        <div class="text-center text-[11px] text-sanctuary-muted">— atau Nomor Kontak (+62) —</div>
+        <input id="loginName" type="text" placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+        <div class="flex gap-2"><span class="px-3 py-2 rounded-xl border bg-sanctuary-linen text-xs font-bold">+62</span><input id="loginPhone" type="tel" placeholder="81234567890" class="w-full px-3 py-2 rounded-xl border bg-sanctuary-bg text-xs" /></div>
+        <div id="otpBox" class="hidden space-y-1"><input id="otpInput" type="number" placeholder="Kode OTP (Demo: 1234)" class="w-full px-3 py-2 rounded-xl border border-sanctuary-sage text-xs" /><p class="text-[11px] text-sanctuary-sage">Kode OTP demo: <strong>1234</strong></p></div>
+        <button id="phoneAuthActionBtn" onclick="handlePhoneAuth()" class="w-full py-2.5 rounded-xl bg-sanctuary-sage text-white text-xs font-semibold">Kirim Kode OTP</button>
+      </div>
+      <div id="authSignedInView" class="hidden space-y-3 text-center">
+        <div class="bg-sanctuary-bg rounded-xl p-3 text-left text-xs"><strong id="profileName" class="block text-sm"></strong><span id="profileContact" class="text-sanctuary-sage"></span></div>
+        <button onclick="signOutUser()" class="w-full py-2 rounded-xl bg-red-50 text-red-700 text-xs font-semibold">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeProductModal()" class="absolute top-3 right-3 text-sanctuary-muted font-bold">✕</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-sanctuary-bg flex flex-col shadow-2xl">
+      <div class="p-4 bg-white border-b flex items-center justify-between">
+        <div><h3 class="font-serif text-2xl font-bold leading-none">Keranjang & Checkout</h3><p id="cartMemberLabel" class="text-[11px] text-sanctuary-sage mt-1">Status: Regular Guest</p></div>
+        <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-sanctuary-linen font-bold">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <div id="cartItemsContainer" class="space-y-2"></div>
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-4 space-y-2">
+          <h4 class="text-xs font-bold uppercase text-sanctuary-sage">1. Data Pengiriman</h4>
+          <input id="chkName" type="text" placeholder="Nama Penerima" class="w-full px-3 py-2 rounded-xl border bg-sanctuary-bg text-xs" />
+          <input id="chkPhone" type="tel" placeholder="No. WhatsApp (+62...)" class="w-full px-3 py-2 rounded-xl border bg-sanctuary-bg text-xs" />
+          <textarea id="chkAddress" rows="2" placeholder="Alamat lengkap (misal: Dago, Bandung)" class="w-full px-3 py-2 rounded-xl border bg-sanctuary-bg text-xs"></textarea>
+        </div>
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-4 space-y-2">
+          <h4 class="text-xs font-bold uppercase text-sanctuary-sage">2. Ekspedisi Pengiriman</h4>
+          <div id="courierOptions" class="space-y-2"></div>
+        </div>
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold uppercase text-sanctuary-sage">3. Metode Pembayaran</h4>
+          <div class="flex gap-1.5">
+            <button onclick="switchPayTab('ewallet')" class="pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-sage text-white" data-tab="ewallet">E-Wallet</button>
+            <button onclick="switchPayTab('debit')" class="pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-linen text-sanctuary-muted" data-tab="debit">Debit Card</button>
+            <button onclick="switchPayTab('bank')" class="pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-linen text-sanctuary-muted" data-tab="bank">Bank Transfer</button>
+          </div>
+          <div id="payTab-ewallet" class="grid grid-cols-2 gap-2">
+            <button onclick="selectPayment('GoPay (QRIS)')" data-pay="GoPay (QRIS)" class="pay-opt py-2 rounded-xl border border-sanctuary-sage bg-sanctuary-sageLight text-xs font-bold text-sanctuary-sage">GoPay</button>
+            <button onclick="selectPayment('DANA')" data-pay="DANA" class="pay-opt py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">DANA</button>
+            <button onclick="selectPayment('OVO')" data-pay="OVO" class="pay-opt py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">OVO</button>
+            <button onclick="selectPayment('ShopeePay')" data-pay="ShopeePay" class="pay-opt py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">ShopeePay</button>
+          </div>
+          <div id="payTab-debit" class="hidden space-y-2">
+            <div class="flex gap-2">
+              <button onclick="selectPayment('Debit Visa/MC')" data-pay="Debit Visa/MC" class="pay-opt flex-1 py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">Visa / Mastercard</button>
+              <button onclick="selectPayment('Debit GPN')" data-pay="Debit GPN" class="pay-opt flex-1 py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">Debit GPN</button>
+            </div>
+            <input type="text" placeholder="Nomor Kartu (Simulasi)" class="w-full px-3 py-2 rounded-xl border bg-sanctuary-bg text-xs" />
+          </div>
+          <div id="payTab-bank" class="hidden space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="selectPayment('Transfer BCA')" data-pay="Transfer BCA" class="pay-opt py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">BCA</button>
+              <button onclick="selectPayment('Transfer Mandiri')" data-pay="Transfer Mandiri" class="pay-opt py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">Mandiri</button>
+              <button onclick="selectPayment('Transfer BNI')" data-pay="Transfer BNI" class="pay-opt py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">BNI</button>
+              <button onclick="selectPayment('Transfer BRI')" data-pay="Transfer BRI" class="pay-opt py-2 rounded-xl border bg-sanctuary-bg text-xs font-semibold">BRI</button>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sanctuary-bg border text-[11px] flex justify-between items-center">
+              <div><strong>VA: 8801 0813 2161 5334</strong><span class="block text-[10px] text-sanctuary-muted">a.n. Shaqee Foods</span></div>
+              <button onclick="copyVA()" class="px-2.5 py-1 rounded-lg bg-sanctuary-sage text-white text-[10px]">Salin</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-sanctuary-muted">Dipilih: <strong id="selectedPayLabel" class="text-sanctuary-sage">GoPay (QRIS)</strong></p>
+        </div>
+      </div>
+      <div class="p-4 bg-white border-t space-y-2">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-sanctuary-muted"><span>Subtotal</span><span id="sumSubtotal">Rp 0</span></div>
+          <div id="rowDiscount" class="hidden flex justify-between text-emerald-700"><span>Diskon Member</span><span id="sumDiscount">-Rp 0</span></div>
+          <div id="rowRecycle" class="hidden flex justify-between text-emerald-700"><span>Baduy Circle</span><span id="sumRecycle">-Rp 0</span></div>
+          <div class="flex justify-between text-sanctuary-muted"><span>Ongkir</span><span id="sumShipping">Rp 0</span></div>
+          <div class="flex justify-between text-base font-bold pt-1 border-t"><span>Total</span><span id="sumTotal" class="text-sanctuary-sage">Rp 0</span></div>
+        </div>
+        <button onclick="placeOrder()" class="w-full py-3 rounded-xl bg-sanctuary-sage text-white font-bold text-sm">Buat Pesanan & Invoice</button>
+      </div>
+    </div>
+  </div>
+  <div id="invoiceModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="text-center border-b pb-3"><img src="./baduyforesthoney%20logo.png" class="w-10 h-10 mx-auto rounded-full border mb-1" /><h3 class="font-serif text-2xl font-bold">Invoice Resmi</h3><p id="invCode" class="text-xs text-sanctuary-muted"></p></div>
+      <div id="invDetails" class="text-xs space-y-2"></div>
+      <a id="invWaLink" href="#" target="_blank" class="block w-full text-center py-3 rounded-xl bg-[#25D366] text-white font-bold text-xs">Konfirmasi via WhatsApp (0813-2161-5334)</a>
+      <button onclick="closeInvoiceModal()" class="w-full py-2 rounded-xl bg-sanctuary-linen text-xs font-semibold">Tutup</button>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-sanctuary-charcoal text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg"></div>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
+  
