@@ -1,0 +1,28 @@
+{
+  "id": "/baduy-forest-honey/",
+  "name": "Baduy Forest Honey",
+  "short_name": "Baduy Forest",
+  "description": "Official Store & Apiary Club — 100% Raw Wild Forest Honey dipanen tradisional oleh Suku Baduy Dalam.",
+  "start_url": "/baduy-forest-honey/",
+  "scope": "/baduy-forest-honey/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#2A4032",
+  "lang": "id",
+  "categories": ["shopping", "food", "health"],
+  "icons": [
+    {
+      "src": "/baduy-forest-honey/baduyforesthoney%20logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/baduy-forest-honey/baduyforesthoney%20logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
