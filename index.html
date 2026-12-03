@@ -328,4 +328,684 @@
       <div>
         <h4 class="font-bold text-sanctuary-charcoal uppercase tracking-wider mb-2">Pengiriman & Pembayaran</h4>
         <p class="leading-relaxed">
-          <strong>Kurir:</stron
+          <strong>Kurir:</strong> J&T Express, JNE, GoSend Instant/SameDay, Shopee Xpress<br/>
+          <strong>Bayar:</strong> GoPay, DANA, OVO, ShopeePay, Kartu Debit (Visa/MC/GPN), Transfer Bank (BCA, Mandiri, BNI, BRI)
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-sanctuary-charcoal uppercase tracking-wider mb-2">Official Channels</h4>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://wa.me/6281321615334" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">WhatsApp: 0813-2161-5334</a>
+          <a href="https://shopee.co.id/search?keyword=baduyforest" target="_blank" class="px-3 py-2 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 font-semibold">Shopee: Baduyforest</a>
+          <a href="https://www.tokopedia.com/search?st=shop&q=Baduy%20Forest%20Honey" target="_blank" class="px-3 py-2 rounded-xl bg-green-50 border border-green-200 text-green-700 font-semibold">Tokopedia: Baduy Forest</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE APP BOTTOM NAVIGATION BAR -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-sanctuary-border px-2 py-2 grid grid-cols-5 text-[10px] font-semibold text-sanctuary-muted">
+    <a href="#top" class="flex flex-col items-center gap-0.5 hover:text-sanctuary-sage">
+      <span class="text-base leading-none">🏠</span><span>Beranda</span>
+    </a>
+    <a href="#catalog" class="flex flex-col items-center gap-0.5 hover:text-sanctuary-sage">
+      <span class="text-base leading-none">🍯</span><span>Katalog</span>
+    </a>
+    <a href="#hampers" class="flex flex-col items-center gap-0.5 hover:text-sanctuary-sage">
+      <span class="text-base leading-none">🎁</span><span>Hampers</span>
+    </a>
+    <a href="#membership" class="flex flex-col items-center gap-0.5 hover:text-sanctuary-sage">
+      <span class="text-base leading-none">🌿</span><span>Member</span>
+    </a>
+    <button onclick="toggleCart()" class="flex flex-col items-center gap-0.5 text-sanctuary-sage relative">
+      <span class="text-base leading-none">🛒</span>
+      <span>Keranjang</span>
+      <span id="mobileCartBadge" class="absolute -top-1 right-3 bg-sanctuary-clay text-white text-[9px] px-1.5 rounded-full font-bold">0</span>
+    </button>
+  </nav>
+
+  <!-- AUTH MODAL (GOOGLE + PHONE OTP) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-sanctuary-border rounded-2xl max-w-md w-full p-6 relative soft-shadow">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-sanctuary-muted hover:text-sanctuary-charcoal text-lg font-bold">✕</button>
+      <div class="text-center mb-5">
+        <img src="./baduyforesthoney%20logo.png" alt="Baduy Forest" class="w-14 h-14 mx-auto rounded-full border border-sanctuary-border mb-2" />
+        <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal">Akun Baduy Forest</h3>
+        <p class="text-xs text-sanctuary-muted">Masuk untuk menyimpan membership & alamat pengiriman.</p>
+      </div>
+
+      <div id="authSignedOutView" class="space-y-4">
+        <button onclick="signInGoogle()" class="w-full py-3 px-4 rounded-xl border border-sanctuary-border bg-white hover:bg-sanctuary-bg flex items-center justify-center gap-2.5 text-sm font-semibold text-sanctuary-charcoal transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.7z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c1-2.9 3.6-5 6.8-5z"/>
+          </svg>
+          <span>Lanjutkan dengan Google</span>
+        </button>
+
+        <div class="flex items-center gap-3 text-[11px] text-sanctuary-muted">
+          <span class="h-px bg-sanctuary-border flex-1"></span>
+          <span>atau Nomor Kontak (HP / WA)</span>
+          <span class="h-px bg-sanctuary-border flex-1"></span>
+        </div>
+
+        <div class="space-y-2.5">
+          <input id="loginName" type="text" placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-sm" />
+          <div class="flex gap-2">
+            <span class="px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-linen text-sm font-semibold text-sanctuary-charcoal">+62</span>
+            <input id="loginPhone" type="tel" placeholder="81234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-sm" />
+          </div>
+          <div id="otpBox" class="hidden space-y-2">
+            <input id="otpInput" type="number" placeholder="Masukkan kode OTP (Demo: 1234)" class="w-full px-3.5 py-2.5 rounded-xl border border-sanctuary-sage bg-white text-sm" />
+            <p class="text-[11px] text-sanctuary-sage">Kode OTP demo dikirim: <strong>1234</strong></p>
+          </div>
+          <button id="phoneAuthActionBtn" onclick="handlePhoneAuth()" class="w-full py-3 rounded-xl bg-sanctuary-sage hover:bg-sanctuary-moss text-white text-sm font-semibold transition">
+            Kirim Kode OTP
+          </button>
+        </div>
+      </div>
+
+      <div id="authSignedInView" class="hidden space-y-4 text-center">
+        <div class="bg-sanctuary-bg border border-sanctuary-border rounded-xl p-4 text-left text-xs space-y-1">
+          <p class="text-sanctuary-muted">Masuk sebagai:</p>
+          <p id="profileName" class="text-base font-bold text-sanctuary-charcoal"></p>
+          <p id="profileContact" class="text-sanctuary-sage font-medium"></p>
+        </div>
+        <button onclick="signOutUser()" class="w-full py-2.5 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-semibold">
+          Keluar dari Akun
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-sanctuary-border rounded-2xl max-w-md w-full p-6 relative soft-shadow max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 text-sanctuary-muted hover:text-sanctuary-charcoal text-lg font-bold">✕</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CART & CHECKOUT DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-sanctuary-bg border-l border-sanctuary-border flex flex-col shadow-2xl">
+      <div class="p-4 bg-white border-b border-sanctuary-border flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal leading-none">Keranjang & Checkout</h3>
+          <p id="cartMemberLabel" class="text-[11px] text-sanctuary-sage mt-1">Status: Regular Guest</p>
+        </div>
+        <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-sanctuary-linen text-sanctuary-charcoal font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-5">
+        <!-- Cart Items -->
+        <div id="cartItemsContainer" class="space-y-2.5"></div>
+
+        <!-- Customer Address -->
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-sanctuary-sage">1. Data Pengiriman</h4>
+          <input id="chkName" type="text" placeholder="Nama Penerima" class="w-full px-3 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+          <input id="chkPhone" type="tel" placeholder="No. WhatsApp (+62...)" class="w-full px-3 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+          <textarea id="chkAddress" rows="2" placeholder="Alamat lengkap & kecamatan (misal: Dago, Bandung)" class="w-full px-3 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs"></textarea>
+        </div>
+
+        <!-- Delivery Options -->
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-4 space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-sanctuary-sage">2. Ekspedisi Pengiriman</h4>
+          <div id="courierOptions" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- Payment Options -->
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-sanctuary-sage">3. Metode Pembayaran</h4>
+
+          <div class="flex gap-1.5">
+            <button onclick="switchPayTab('ewallet')" class="pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-sage text-white" data-tab="ewallet">E-Wallet</button>
+            <button onclick="switchPayTab('debit')" class="pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-linen text-sanctuary-muted" data-tab="debit">Kartu Debit</button>
+            <button onclick="switchPayTab('bank')" class="pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-linen text-sanctuary-muted" data-tab="bank">Bank Transfer</button>
+          </div>
+
+          <!-- E-Wallet -->
+          <div id="payTab-ewallet" class="grid grid-cols-2 gap-2">
+            <button onclick="selectPayment('GoPay (QRIS)')" class="pay-opt px-3 py-2.5 rounded-xl border border-sanctuary-sage bg-sanctuary-sageLight text-xs font-bold text-sanctuary-sage">GoPay</button>
+            <button onclick="selectPayment('DANA')" class="pay-opt px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold text-sanctuary-charcoal">DANA</button>
+            <button onclick="selectPayment('OVO')" class="pay-opt px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold text-sanctuary-charcoal">OVO</button>
+            <button onclick="selectPayment('ShopeePay')" class="pay-opt px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold text-sanctuary-charcoal">ShopeePay</button>
+          </div>
+
+          <!-- Debit Card -->
+          <div id="payTab-debit" class="hidden space-y-2">
+            <div class="flex gap-2">
+              <button onclick="selectPayment('Debit Visa / Mastercard')" class="pay-opt flex-1 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold">Visa / Mastercard</button>
+              <button onclick="selectPayment('Kartu Debit GPN')" class="pay-opt flex-1 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold">Debit GPN</button>
+            </div>
+            <input type="text" maxlength="19" placeholder="Nomor Kartu (Simulasi — 4 angka terakhir)" class="w-full px-3 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" placeholder="MM/YY" class="px-3 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+              <input type="password" maxlength="4" placeholder="CVV" class="px-3 py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+            </div>
+          </div>
+
+          <!-- Bank Transfer -->
+          <div id="payTab-bank" class="hidden space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="selectPayment('Bank Transfer BCA')" class="pay-opt py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold">BCA</button>
+              <button onclick="selectPayment('Bank Transfer Mandiri')" class="pay-opt py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold">Mandiri</button>
+              <button onclick="selectPayment('Bank Transfer BNI')" class="pay-opt py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold">BNI</button>
+              <button onclick="selectPayment('Bank Transfer BRI')" class="pay-opt py-2 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-semibold">BRI</button>
+            </div>
+            <div class="p-3 rounded-xl bg-sanctuary-bg border border-sanctuary-border text-[11px] flex items-center justify-between">
+              <div>
+                <span class="text-sanctuary-muted block">Virtual Account / Rekening Resmi:</span>
+                <strong id="vaNumber" class="text-sanctuary-charcoal text-xs">8801 0813 2161 5334</strong>
+                <span class="block text-[10px] text-sanctuary-muted">a.n. Shaqee Foods — Baduy Forest</span>
+              </div>
+              <button onclick="copyVA()" class="px-2.5 py-1.5 rounded-lg bg-sanctuary-sage text-white text-[10px] font-semibold">Salin</button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-sanctuary-muted">Dipilih: <strong id="selectedPayLabel" class="text-sanctuary-sage">GoPay (QRIS)</strong></p>
+        </div>
+      </div>
+
+      <!-- Summary & Place Order -->
+      <div class="p-4 bg-white border-t border-sanctuary-border space-y-2.5">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-sanctuary-muted"><span>Subtotal Produk</span><span id="sumSubtotal">Rp 0</span></div>
+          <div id="rowDiscount" class="hidden flex justify-between text-emerald-700 font-medium"><span>Diskon Membership</span><span id="sumDiscount">-Rp 0</span></div>
+          <div id="rowRecycle" class="hidden flex justify-between text-emerald-700 font-medium"><span>Potongan Baduy Circle</span><span id="sumRecycle">-Rp 0</span></div>
+          <div class="flex justify-between text-sanctuary-muted"><span>Ongkos Kirim</span><span id="sumShipping">Rp 0</span></div>
+          <div class="flex justify-between text-base font-bold text-sanctuary-charcoal pt-1.5 border-t border-sanctuary-border">
+            <span>Total Bayar</span><span id="sumTotal" class="text-sanctuary-sage">Rp 0</span>
+          </div>
+        </div>
+        <button onclick="placeOrder()" class="w-full py-3.5 rounded-xl bg-sanctuary-sage hover:bg-sanctuary-moss text-white font-bold text-sm transition soft-shadow">
+          Buat Pesanan & Invoice
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVOICE CONFIRMATION MODAL -->
+  <div id="invoiceModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-sanctuary-border rounded-2xl max-w-md w-full p-6 space-y-4 soft-shadow max-h-[90vh] overflow-y-auto">
+      <div class="text-center border-b border-sanctuary-border pb-4">
+        <img src="./baduyforesthoney%20logo.png" alt="Logo" class="w-12 h-12 mx-auto rounded-full border border-sanctuary-border mb-2" />
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Pesanan Siap Dikonfirmasi</span>
+        <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal mt-1">Invoice Resmi</h3>
+        <p id="invCode" class="text-xs text-sanctuary-muted"></p>
+      </div>
+      <div id="invDetails" class="text-xs space-y-2 text-sanctuary-charcoal"></div>
+      <div class="space-y-2 pt-2">
+        <a id="invWaLink" href="#" target="_blank" class="block w-full text-center py-3 rounded-xl bg-[#25D366] text-white font-bold text-xs">
+          Kirim & Konfirmasi via WhatsApp (0813-2161-5334)
+        </a>
+        <button onclick="closeInvoiceModal()" class="w-full py-2.5 rounded-xl bg-sanctuary-linen text-sanctuary-charcoal font-semibold text-xs">
+          Tutup & Lanjut Belanja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-sanctuary-charcoal text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 'r140', name: 'Red Small 140g', type: 'Red', pkg: 'Kaca', style: 'jar', weight: '140g', price: 55000, pirt: '1073273011116-27', desc: 'Jar kaca estetik bertutup kain goni & tali rami. Ukuran praktis untuk mencoba manis alami nektar bunga duku & durian.' },
+      { id: 'b140', name: 'Black Small 140g', type: 'Black', pkg: 'Kaca', style: 'jar', weight: '140g', price: 65000, pirt: '1073273011116-27', desc: 'Jar kaca tutup kain goni berisi madu hitam pahit murni nektar bunga kiara & mahoni. Ideal untuk perjalanan.' },
+      { id: 'r280', name: 'Red Small 280g', type: 'Red', pkg: 'Kaca', style: 'jar', weight: '280g', price: 95000, pirt: '1073273011116-27', desc: 'Ukuran terlaris untuk konsumsi harian & hampers. Jar kaca dengan balutan kain goni khas Baduy Forest.' },
+      { id: 'b280', name: 'Black Small 280g', type: 'Black', pkg: 'Kaca', style: 'jar', weight: '280g', price: 110000, pirt: '1073273011116-27', desc: 'Madu hitam pahit favorit untuk terapi imunitas & pemulihan. Kemasan jar kaca premium bertutup kain goni.' },
+      { id: 'r460', name: 'Red Medium 460g', type: 'Red', pkg: 'Kaca', style: 'rattan', weight: '460g', price: 145000, pirt: '1073273011116-27', desc: 'Botol kaca eksklusif berbalut jaring anyaman tali rami tradisional dengan gantungan batok kelapa.' },
+      { id: 'b460', name: 'Black Medium 460g', type: 'Black', pkg: 'Kaca', style: 'rattan', weight: '460g', price: 165000, pirt: '1073273011116-27', desc: 'Madu hitam pahit hutan liar dalam botol kaca berjaring rotan/rami autentik buatan tangan.' },
+      { id: 'r600', name: 'Red Medium 600g', type: 'Red', pkg: 'Plastik', style: 'pet', weight: '600g', price: 160000, pirt: '2073273021116-27', desc: 'Kemasan botol PET food-grade yang ringan & aman dikirim ke luar kota. Isi lebih banyak dan ekonomis.' },
+      { id: 'b600', name: 'Black Medium 600g', type: 'Black', pkg: 'Plastik', style: 'pet', weight: '600g', price: 185000, pirt: '2073273021116-27', desc: 'Madu hitam pahit murni kemasan botol PET food-grade praktis untuk stok kesehatan keluarga.' },
+      { id: 'r900', name: 'Red Large 900g', type: 'Red', pkg: 'Kaca', style: 'rattan', weight: '900g', price: 255000, pirt: '1073273011116-27', desc: 'Botol kaca besar 900g berbalut anyaman tali rami khas Baduy. Sangat elegan sebagai hadiah keluarga.' },
+      { id: 'b900', name: 'Black Large 900g', type: 'Black', pkg: 'Kaca', style: 'rattan', weight: '900g', price: 285000, pirt: '1073273011116-27', desc: 'Edisi kolektor madu hitam pahit 900g dalam botol kaca jaring rotan/rami premium.' },
+      { id: 'r1300', name: 'Red Large 1300g', type: 'Red', pkg: 'Plastik', style: 'pet', weight: '1300g', price: 310000, pirt: '2073273021116-27', desc: 'Ukuran keluarga paling hemat (1,3 kg) dalam botol PET food-grade bersegel rapat.' },
+      { id: 'b1300', name: 'Black Large 1300g', type: 'Black', pkg: 'Plastik', style: 'pet', weight: '1300g', price: 350000, pirt: '2073273021116-27', desc: 'Stok terapi keluarga 1,3 kg madu hitam pahit hutan Baduy murni tanpa bahan pengawet.' }
+    ];
+
+    const HAMPERS = [
+      { id: 'h-single', name: 'Single Classic Box (280g)', badge: 'Gift Ready', price: 145000, desc: '1 Jar Kaca 280g (Red/Black), 1 Wooden Honey Dipper, Hardbox hitam berpita satin emas & kartu ucapan.' },
+      { id: 'h-duo', name: 'Duo Harmoni Box (2 x 280g)', badge: 'Best Seller', price: 255000, desc: '1 Red Small 280g + 1 Black Small 280g, Wooden Honey Dipper, kartu ucapan & hardbox pita satin Baduy Forest.' },
+      { id: 'h-royal', name: 'Royal Tea & Pastry Set', badge: 'VIP Corporate', price: 485000, desc: '2 Jar 280g (Red & Black), 2 Cangkir Smokey Glass + Tatakan, Jar Kaca Berukir, Nastar & Kastengels premium.' }
+    ];
+
+    const COURIERS = [
+      { id: 'gosend', name: 'GoSend Instant / SameDay', eta: '2–6 Jam (Area Bandung)', fee: 22000 },
+      { id: 'jnt', name: 'J&T Express Reguler', eta: '1–3 Hari Kerja', fee: 14000 },
+      { id: 'jne', name: 'JNE Reguler / YES', eta: '1–2 Hari Kerja', fee: 16000 },
+      { id: 'spx', name: 'Shopee Xpress (SPX)', eta: '2–3 Hari Kerja', fee: 12000 }
+    ];
+
+    let state = {
+      filter: 'all',
+      cart: [],
+      membership: null,
+      recycleCount: 0,
+      courier: COURIERS[1],
+      payment: 'GoPay (QRIS)',
+      user: JSON.parse(localStorage.getItem('baduyUser') || 'null'),
+      otpSent: false
+    };
+
+    const rupiah = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function getBottleSVG(style, type) {
+      const isBlack = type === 'Black';
+      const fill = isBlack ? '#231710' : '#A63A14';
+      const highlight = isBlack ? '#4A3122' : '#D96B27';
+      const labelBg = isBlack ? '#1F1E1C' : '#F4F2ED';
+      const labelText = isBlack ? '#F5B041' : '#B91C1C';
+
+      if (style === 'jar') {
+        return `<svg viewBox="0 0 120 130" class="w-28 h-28 mx-auto drop-shadow-sm">
+          <rect x="28" y="42" width="64" height="72" rx="14" fill="${fill}" stroke="#2A4032" stroke-width="2"/>
+          <rect x="34" y="48" width="12" height="58" rx="6" fill="${highlight}" opacity="0.35"/>
+          <path d="M24 44 Q60 36 96 44 L92 22 Q60 16 28 22 Z" fill="#C9A87C" stroke="#8C6D46" stroke-width="1.5"/>
+          <path d="M26 37 Q60 43 94 37" fill="none" stroke="#7A5B36" stroke-width="2.5"/>
+          <rect x="33" y="62" width="54" height="34" rx="6" fill="${labelBg}" stroke="#D99B52" stroke-width="1.2"/>
+          <text x="60" y="76" text-anchor="middle" font-size="7" font-weight="bold" fill="${isBlack ? '#FAF6F0' : '#262927'}">Baduy Forest</text>
+          <text x="60" y="88" text-anchor="middle" font-size="7" font-weight="bold" fill="${labelText}">${type.toUpperCase()}</text>
+        </svg>`;
+      }
+      if (style === 'rattan') {
+        return `<svg viewBox="0 0 120 130" class="w-28 h-28 mx-auto drop-shadow-sm">
+          <rect x="49" y="10" width="22" height="14" rx="3" fill="${isBlack ? '#1F1E1C' : '#EAE6DF'}" stroke="#2A4032" stroke-width="1.5"/>
+          <path d="M48 24 L72 24 L80 46 L80 116 Q80 122 72 122 L48 122 Q40 122 40 116 L40 46 Z" fill="${fill}" stroke="#2A4032" stroke-width="2"/>
+          <rect x="42" y="54" width="36" height="44" rx="4" fill="${labelBg}" stroke="#D99B52" stroke-width="1"/>
+          <text x="60" y="73" text-anchor="middle" font-size="6.5" font-weight="bold" fill="${isBlack ? '#FAF6F0' : '#262927'}">Baduy</text>
+          <text x="60" y="85" text-anchor="middle" font-size="6.5" font-weight="bold" fill="${labelText}">${type.toUpperCase()}</text>
+          <path d="M40 50 L80 85 M40 80 L80 115 M80 50 L40 85 M80 80 L40 115 M46 28 L74 28 M46 33 L74 33" stroke="#C8A270" stroke-width="2" opacity="0.9"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 120 130" class="w-28 h-28 mx-auto drop-shadow-sm">
+        <rect x="46" y="12" width="28" height="12" rx="3" fill="${isBlack ? '#1F1E1C' : '#EAE6DF'}" stroke="#2A4032" stroke-width="1.5"/>
+        <path d="M46 24 L74 24 L86 44 L86 114 Q86 122 76 122 L44 122 Q34 122 34 114 L34 44 Z" fill="${fill}" stroke="#2A4032" stroke-width="2"/>
+        <rect x="36" y="48" width="48" height="52" rx="4" fill="${labelBg}" stroke="#D99B52" stroke-width="1.2"/>
+        <text x="60" y="70" text-anchor="middle" font-size="7" font-weight="bold" fill="${isBlack ? '#FAF6F0' : '#262927'}">Baduy Forest</text>
+        <text x="60" y="84" text-anchor="middle" font-size="7" font-weight="bold" fill="${labelText}">${type.toUpperCase()} PET</text>
+      </svg>`;
+    }
+
+    function getMemberPrice(price) {
+      if (!state.membership) return price;
+      return price * (1 - state.membership.discount);
+    } function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = PRODUCTS.filter((p) => {
+        if (state.filter === 'all') return true;
+        return p.pkg === state.filter || p.type === state.filter;
+      });
+
+      grid.innerHTML = filtered.map((p) => {
+        const finalPrice = getMemberPrice(p.price);
+        const hasDisc = state.membership !== null;
+        return `
+          <div class="bg-white border border-sanctuary-border rounded-2xl p-4 flex flex-col justify-between soft-shadow hover:border-sanctuary-sage/50 transition">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.type === 'Black' ? 'bg-sanctuary-sageLight text-sanctuary-sage' : 'bg-[#F9EBE8] text-sanctuary-clay'}">${p.type} Honey</span>
+                <span class="text-[10px] text-sanctuary-muted font-medium">${p.pkg} • ${p.weight}</span>
+              </div>
+              <div onclick="openProductModal('${p.id}')" class="bg-sanctuary-bg rounded-xl py-4 mb-3 cursor-pointer">
+                ${getBottleSVG(p.style, p.type)}
+              </div>
+              <h3 class="font-serif text-xl font-bold text-sanctuary-charcoal leading-tight">${p.name}</h3>
+              <p class="text-[11px] text-sanctuary-muted mt-1 line-clamp-2">${p.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sanctuary-border flex items-end justify-between gap-2">
+              <div>
+                ${hasDisc ? `<span class="text-[10px] text-sanctuary-muted line-through block">${rupiah(p.price)}</span>` : ''}
+                <span class="text-base font-bold text-sanctuary-sage">${rupiah(finalPrice)}</span>
+              </div>
+              <button onclick="addToCart('${p.id}', '${p.name}', ${p.price}, 'Produk Madu')" class="px-3.5 py-2 rounded-xl bg-sanctuary-sage hover:bg-sanctuary-moss text-white text-xs font-semibold transition">
+                + Keranjang
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderHampers() {
+      const grid = document.getElementById('hamperGrid');
+      grid.innerHTML = HAMPERS.map((h) => {
+        const finalPrice = getMemberPrice(h.price);
+        const hasDisc = state.membership !== null;
+        return `
+          <div class="bg-white border border-sanctuary-border rounded-2xl p-5 flex flex-col justify-between soft-shadow">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sanctuary-sageLight text-sanctuary-sage text-[10px] font-bold mb-3">${h.badge}</span>
+              <div class="bg-sanctuary-bg border border-sanctuary-border rounded-xl p-5 mb-3 text-center">
+                <span class="text-4xl">🎁</span>
+                <p class="text-[10px] uppercase tracking-widest text-sanctuary-clay font-bold mt-1">Hardbox Eksklusif Pita Satin</p>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal">${h.name}</h3>
+              <p class="text-xs text-sanctuary-muted mt-1.5 leading-relaxed">${h.desc}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sanctuary-border flex items-center justify-between">
+              <div>
+                ${hasDisc ? `<span class="text-[10px] text-sanctuary-muted line-through block">${rupiah(h.price)}</span>` : ''}
+                <span class="text-base font-bold text-sanctuary-sage">${rupiah(finalPrice)}</span>
+              </div>
+              <button onclick="addToCart('${h.id}', '${h.name}', ${h.price}, 'Luxury Hampers')" class="px-4 py-2 rounded-xl bg-sanctuary-sage hover:bg-sanctuary-moss text-white text-xs font-semibold transition">
+                + Pilih Hampers
+              </button>
+            </div>
+          </div>`;
+      }).join(''); 
+    function filterProducts(cat) {
+      state.filter = cat;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === cat;
+        btn.className = active
+          ? 'filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sanctuary-sage text-white transition'
+          : 'filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border transition';
+      });
+      renderProducts();
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const finalPrice = getMemberPrice(p.price);
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="bg-sanctuary-bg rounded-xl py-5 mb-4">${getBottleSVG(p.style, p.type)}</div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sanctuary-clay">${p.type} Honey • Kemasan ${p.pkg} (${p.weight})</span>
+        <h3 class="font-serif text-3xl font-bold text-sanctuary-charcoal mt-1">${p.name}</h3>
+        <p class="text-sm text-sanctuary-muted mt-2 leading-relaxed">${p.desc}</p>
+        <div class="mt-4 p-3 rounded-xl bg-sanctuary-bg border border-sanctuary-border text-xs space-y-1 text-sanctuary-muted">
+          <p><strong class="text-sanctuary-charcoal">P-IRT:</strong> ${p.pirt}</p>
+          <p><strong class="text-sanctuary-charcoal">Halal Indonesia:</strong> ID 32110001083581122</p>
+          <p><strong class="text-sanctuary-charcoal">Anjuran:</strong> Dewasa 1 sdm (2x/hari) • Anak 1 sdm (1x/hari)</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between">
+          <span class="text-xl font-bold text-sanctuary-sage">${rupiah(finalPrice)}</span>
+          <button onclick="addToCart('${p.id}', '${p.name}', ${p.price}, 'Produk Madu'); closeProductModal();" class="px-5 py-2.5 rounded-xl bg-sanctuary-sage text-white text-xs font-bold">
+            + Tambah ke Keranjang
+          </button>
+        </div>`;
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    function addToCart(id, name, price, category) {
+      const existing = state.cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, name, price, category, qty: 1 });
+      updateCartUI();
+      showToast(`${name} ditambahkan ke keranjang`);
+    }
+
+    function addCustomHamper() {
+      const j1 = document.getElementById('customJar1').value;
+      const j2 = document.getElementById('customJar2').value;
+      const note = document.getElementById('customNote').value.trim();
+      const label = `Custom Box (${j1} + ${j2})${note ? ' • Kartu: "' + note + '"' : ''}`;
+      addToCart('custom-' + Date.now(), label, 265000, 'Custom Hampers');
+      document.getElementById('customNote').value = '';
+    }
+
+    function changeQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function setMembership(name, discount, freeShipping, tierNum) {
+      state.membership = { name, discount, freeShipping, tierNum };
+      document.getElementById('memberBanner').classList.remove('hidden');
+      document.getElementById('memberBannerText').textContent = `🌿 Member Aktif: ${name} (Diskon ${Math.round(discount * 100)}%${freeShipping ? ' + Gratis Ongkir' : ''})`;
+      document.getElementById('cartMemberLabel').textContent = `Member: ${name} (${Math.round(discount * 100)}% OFF)`;
+      renderProducts();
+      renderHampers();
+      renderCouriers();
+      updateCartUI();
+      showToast(`Membership ${name} diaktifkan!`);
+    }
+
+    function clearMembership() {
+      state.membership = null;
+      document.getElementById('memberBanner').classList.add('hidden');
+      document.getElementById('cartMemberLabel').textContent = 'Status: Regular Guest';
+      renderProducts();
+      renderHampers();
+      renderCouriers();
+      updateCartUI();
+      showToast('Membership dinonaktifkan');
+    }
+
+    function updateRecycle(delta) {
+      state.recycleCount = Math.max(0, state.recycleCount + delta);
+      document.getElementById('recycleCount').textContent = state.recycleCount;
+      document.getElementById('recycleSaved').textContent = `Potongan Refill: ${rupiah(state.recycleCount * 10000)}`;
+      updateCartUI();
+    } function renderCouriers() {
+      const el = document.getElementById('courierOptions');
+      const isFree = state.membership && state.membership.freeShipping;
+      el.innerHTML = COURIERS.map((c) => {
+        const selected = state.courier.id === c.id;
+        return `
+          <button onclick="selectCourier('${c.id}')" class="w-full text-left px-3 py-2.5 rounded-xl border ${selected ? 'border-sanctuary-sage bg-sanctuary-sageLight' : 'border-sanctuary-border bg-sanctuary-bg'} flex items-center justify-between text-xs transition">
+            <div>
+              <strong class="text-sanctuary-charcoal block">${c.name}</strong>
+              <span class="text-[10px] text-sanctuary-muted">${c.eta}</span>
+            </div>
+            <span class="font-bold ${isFree ? 'text-emerald-700' : 'text-sanctuary-sage'}">${isFree ? 'GRATIS' : rupiah(c.fee)}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function selectCourier(id) {
+      state.courier = COURIERS.find((c) => c.id === id) || COURIERS[0];
+      renderCouriers();
+      updateCartUI();
+    }
+
+    function switchPayTab(tab) {
+      ['ewallet', 'debit', 'bank'].forEach((t) => {
+        document.getElementById('payTab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.pay-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-sage text-white'
+          : 'pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-linen text-sanctuary-muted';
+      });
+    }
+
+    function selectPayment(method) {
+      state.payment = method;
+      document.getElementById('selectedPayLabel').textContent = method;
+      document.querySelectorAll('.pay-opt').forEach((btn) => {
+        const match = btn.getAttribute('onclick').includes(method);
+        btn.classList.toggle('border-sanctuary-sage', match);
+        btn.classList.toggle('bg-sanctuary-sageLight', match);
+        btn.classList.toggle('text-sanctuary-sage', match);
+      });
+    }
+
+    function copyVA() {
+      navigator.clipboard?.writeText('8801081321615334');
+      showToast('Nomor Virtual Account disalin!');
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCount').textContent = totalQty;
+      document.getElementById('mobileCartBadge').textContent = totalQty;
+
+      const list = document.getElementById('cartItemsContainer');
+      if (state.cart.length === 0) {
+        list.innerHTML = `<div class="bg-white border border-sanctuary-border rounded-2xl p-6 text-center text-xs text-sanctuary-muted">Keranjang masih kosong. Pilih madu murni di katalog.</div>`;
+      } else {
+        list.innerHTML = state.cart.map((item, idx) => `
+          <div class="bg-white border border-sanctuary-border rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <strong class="text-sanctuary-charcoal block truncate">${item.name}</strong>
+              <span class="text-sanctuary-sage font-semibold">${rupiah(getMemberPrice(item.price))}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-sanctuary-linen font-bold">−</button>
+              <span class="font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-sanctuary-linen font-bold">+</button>
+            </div>
+          </div>`).join('');
+      }
+
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const disc = state.membership ? subtotal * state.membership.discount : 0;
+      const recycle = Math.min(subtotal - disc, state.recycleCount * 10000);
+      const shipping = state.cart.length === 0 ? 0 : (state.membership && state.membership.freeShipping ? 0 : state.courier.fee);
+      const grandTotal = Math.max(0, subtotal - disc - recycle + shipping);
+
+      document.getElementById('sumSubtotal').textContent = rupiah(subtotal);
+      document.getElementById('rowDiscount').classList.toggle('hidden', disc === 0);
+      document.getElementById('sumDiscount').textContent = '-' + rupiah(disc);
+      document.getElementById('rowRecycle').classList.toggle('hidden', recycle === 0);
+      document.getElementById('sumRecycle').textContent = '-' + rupiah(recycle);
+      document.getElementById('sumShipping').textContent = shipping === 0 && state.cart.length > 0 ? 'GRATIS' : rupiah(shipping);
+      document.getElementById('sumTotal').textContent = rupiah(grandTotal);
+    }
+    function toggleCart() {
+      document.getElementById('cartDrawer').classList.toggle('hidden');
+      if (state.user) {
+        if (!document.getElementById('chkName').value) document.getElementById('chkName').value = state.user.name || '';
+        if (!document.getElementById('chkPhone').value) document.getElementById('chkPhone').value = state.user.contact || '';
+      }
+    }
+
+    function openAuthModal() {
+      syncAuthUI();
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function syncAuthUI() {
+      const btnText = document.getElementById('authBtnText');
+      const outView = document.getElementById('authSignedOutView');
+      const inView = document.getElementById('authSignedInView');
+      if (state.user) {
+        btnText.textContent = state.user.name.split(' ')[0];
+        outView.classList.add('hidden');
+        inView.classList.remove('hidden');
+        document.getElementById('profileName').textContent = state.user.name;
+        document.getElementById('profileContact').textContent = `${state.user.provider} • ${state.user.contact}`;
+      } else {
+        btnText.textContent = 'Masuk';
+        outView.classList.remove('hidden');
+        inView.classList.add('hidden');
+      }
+    }
+
+    function signInGoogle() {
+      state.user = { name: 'Member Google', contact: 'pelanggan@gmail.com', provider: 'Google Account' };
+      localStorage.setItem('baduyUser', JSON.stringify(state.user));
+      syncAuthUI();
+      closeAuthModal();
+      showToast('Berhasil masuk dengan Google');
+    }
+
+    function handlePhoneAuth() {
+      const name = document.getElementById('loginName').value.trim() || 'Pelanggan Baduy';
+      const phone = document.getElementById('loginPhone').value.trim();
+      if (!phone) return showToast('Masukkan nomor HP Anda terlebih dahulu');
+
+      if (!state.otpSent) {
+        state.otpSent = true;
+        document.getElementById('otpBox').classList.remove('hidden');
+        document.getElementById('phoneAuthActionBtn').textContent = 'Verifikasi OTP & Masuk';
+        showToast('Kode OTP demo: 1234');
+      } else {
+        const otp = document.getElementById('otpInput').value.trim();
+        if (otp !== '1234') return showToast('Gunakan kode OTP demo: 1234');
+        state.user = { name, contact: '+62' + phone.replace(/^0/, ''), provider: 'Nomor HP OTP' };
+        localStorage.setItem('baduyUser', JSON.stringify(state.user));
+        state.otpSent = false;
+        syncAuthUI();
+        closeAuthModal();
+        showToast('Berhasil masuk dengan Nomor Kontak');
+      }
+    } function signOutUser() {
+      state.user = null;
+      localStorage.removeItem('baduyUser');
+      syncAuthUI();
+      showToast('Anda telah keluar');
+    }
+
+    function placeOrder() {
+      if (state.cart.length === 0) return showToast('Tambahkan produk terlebih dahulu');
+      const name = document.getElementById('chkName').value.trim() || (state.user ? state.user.name : 'Pelanggan');
+      const phone = document.getElementById('chkPhone').value.trim() || '-';
+      const address = document.getElementById('chkAddress').value.trim() || 'Bandung, Indonesia';
+
+      const invNo = 'BFH-' + Math.floor(100000 + Math.random() * 900000);
+      const totalText = document.getElementById('sumTotal').textContent;
+      const itemsText = state.cart.map((i) => `- ${i.name} x${i.qty}`).join('\n');
+
+      document.getElementById('invCode').textContent = `No. Pesanan: ${invNo}`;
+      document.getElementById('invDetails').innerHTML = `
+        <div class="p-3 rounded-xl bg-sanctuary-bg border border-sanctuary-border space-y-1">
+          <p><strong>Penerima:</strong> ${name} (${phone})</p>
+          <p><strong>Alamat:</strong> ${address}</p>
+          <p><strong>Ekspedisi:</strong> ${state.courier.name}</p>
+          <p><strong>Pembayaran:</strong> ${state.payment}</p>
+          ${state.membership ? `<p><strong>Membership:</strong> ${state.membership.name}</p>` : ''}
+          ${state.recycleCount > 0 ? `<p><strong>Baduy Circle:</strong> ${state.recycleCount} botol kaca</p>` : ''}
+        </div>
+        <div class="space-y-1">
+          <strong>Ringkasan Item:</strong>
+          ${state.cart.map((i) => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span>${rupiah(getMemberPrice(i.price) * i.qty)}</span></div>`).join('')}
+          <div class="flex justify-between font-bold text-sm text-sanctuary-sage pt-2 border-t border-sanctuary-border">
+            <span>Total Tagihan</span><span>${totalText}</span>
+          </div>
+        </div>`;
+
+      const waMsg = encodeURIComponent(
+        `Halo Baduy Forest Honey! 🍯\nSaya ingin konfirmasi pesanan *${invNo}*:\n\n${itemsText}\n\n` +
+        `Nama: ${name}\nHP: ${phone}\nAlamat: ${address}\nKurir: ${state.courier.name}\nPembayaran: ${state.payment}\n` +
+        `${state.membership ? 'Membership: ' + state.membership.name + '\n' : ''}` +
+        `${state.recycleCount > 0 ? 'Refill Baduy Circle: ' + state.recycleCount + ' botol kaca\n' : ''}` +
+        `*Total Bayar: ${totalText}*`
+      );
+      document.getElementById('invWaLink').href = `https://wa.me/6281321615334?text=${waMsg}`;
+
+      document.getElementById('cartDrawer').classList.add('hidden');
+      document.getElementById('invoiceModal').classList.remove('hidden');
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoiceModal').classList.add('hidden');
+    }
+
+    // Init
+    syncAuthUI();
+    renderProducts();
+    renderHampers();
+    renderCouriers();
+    updateCartUI();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
