@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2A4032" />
+  <title>Baduy Forest Honey — Botanical Sanctuary Store</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./baduyforesthoney%20logo.png" />
+  <link rel="apple-touch-icon" href="./baduyforesthoney%20logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sanctuary: {
+              bg: '#F7F5F0',
+              linen: '#EFECE6',
+              sage: '#2A4032',
+              sageLight: '#E3EAE5',
+              moss: '#4A6B56',
+              clay: '#9C5A3C',
+              charcoal: '#262927',
+              muted: '#68706B',
+              border: '#DFDCD4'
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #262927;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: 74px;
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+    .soft-shadow {
+      box-shadow: 0 10px 30px -10px rgba(42, 64, 50, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sanctuary-sage selection:text-white">
+
+  <!-- TOP BAR -->
+  <div class="bg-sanctuary-sage text-sanctuary-bg text-[11px] sm:text-xs py-2 px-3 text-center tracking-wide">
+    🌿 100% Raw Wild Forest Honey • Suku Baduy Dalam • Halal ID 32110001083581122
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-sanctuary-bg/95 backdrop-blur-md border-b border-sanctuary-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <img src="./baduyforesthoney%20logo.png" alt="Baduy Forest Logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-sanctuary-sage/30 bg-white shadow-sm shrink-0" />
+        <div class="truncate">
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-sanctuary-sage block leading-none">Baduy Forest</span>
+          <span class="text-[10px] uppercase tracking-widest text-sanctuary-muted font-medium">Raw Wild Forest Honey</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-sanctuary-muted">
+        <a href="#catalog" class="hover:text-sanctuary-sage transition">Katalog Madu</a>
+        <a href="#hampers" class="hover:text-sanctuary-sage transition">Hampers</a>
+        <a href="#membership" class="hover:text-sanctuary-sage transition">Membership</a>
+        <a href="#circle" class="hover:text-sanctuary-sage transition">Baduy Circle ♻️</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAuthModal()" id="authBtn" class="px-3 py-2 rounded-xl border border-sanctuary-border bg-white hover:bg-sanctuary-linen text-xs font-semibold text-sanctuary-charcoal flex items-center gap-1.5 transition soft-shadow">
+          <svg class="w-4 h-4 text-sanctuary-sage shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+          <span id="authBtnText" class="max-w-[92px] truncate">Masuk</span>
+        </button>
+
+        <button onclick="toggleCart()" class="bg-sanctuary-sage hover:bg-sanctuary-moss text-white font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition soft-shadow">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline text-xs">Keranjang</span>
+          <span id="cartCount" class="bg-white text-sanctuary-sage text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVE MEMBERSHIP STATUS STRIP -->
+    <div id="memberBanner" class="hidden bg-sanctuary-sageLight border-t border-sanctuary-sage/15 px-4 py-1.5 text-center text-xs text-sanctuary-sage font-medium flex items-center justify-center gap-3 flex-wrap">
+      <span id="memberBannerText"></span>
+      <button onclick="clearMembership()" class="underline text-sanctuary-clay font-semibold">Nonaktifkan</button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="py-10 md:py-16 border-b border-sanctuary-border bg-gradient-to-b from-sanctuary-bg to-sanctuary-linen/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sanctuary-sageLight text-sanctuary-sage text-xs font-semibold">
+          <span>🌱 Panen Lestari Suku Baduy Dalam • Banten</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sanctuary-charcoal leading-[1.1]">
+          Kemurnian Hutan Liar yang Menenangkan Tubuh & Jiwa.
+        </h1>
+        <p class="text-sanctuary-muted text-sm sm:text-base leading-relaxed max-w-2xl">
+          Madu Baduy Forest dihasilkan oleh lebah hutan liar dan dipanen secara tradisional oleh penduduk asli Suku Baduy di hutan terisolasi. Tanpa pemanasan, tanpa campuran, dan teruji laboratorium setiap tahun.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#catalog" class="bg-sanctuary-sage hover:bg-sanctuary-moss text-white font-semibold px-5 py-3 rounded-xl transition soft-shadow text-sm">
+            Jelajahi 12 Varian Madu
+          </a>
+          <a href="#membership" class="bg-white hover:bg-sanctuary-linen text-sanctuary-charcoal border border-sanctuary-border font-semibold px-5 py-3 rounded-xl transition text-sm">
+            Diskon Member s/d 20%
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-5 border-t border-sanctuary-border text-[11px] sm:text-xs text-sanctuary-muted">
+          <div>
+            <strong class="text-sanctuary-sage block font-bold">HALAL INDONESIA</strong>
+            ID 32110001083581122
+          </div>
+          <div>
+            <strong class="text-sanctuary-sage block font-bold">IZIN P-IRT RESMI</strong>
+            Kaca: 1073273011116-27<br/>PET: 2073273021116-27
+          </div>
+          <div>
+            <strong class="text-sanctuary-sage block font-bold">TERUJI LAB</strong>
+            Shaqee Foods • Bandung
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 space-y-3.5">
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-5 soft-shadow">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-[#F9EBE8] text-sanctuary-clay text-[11px] font-bold">Red Honey • Manis Alami</span>
+            <span class="text-[11px] text-sanctuary-muted">Nektar Duku & Durian</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal mt-2.5">Madu Merah Hutan Liar</h3>
+          <p class="text-xs sm:text-sm text-sanctuary-muted mt-1 leading-relaxed">
+            Rasa manis lembut alami dengan aroma bunga hutan. Ideal untuk menjaga daya tahan tubuh harian dewasa dan anak-anak.
+          </p>
+        </div>
+
+        <div class="bg-white border border-sanctuary-border rounded-2xl p-5 soft-shadow">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-sanctuary-sageLight text-sanctuary-sage text-[11px] font-bold">Black Honey • Pahit Alami</span>
+            <span class="text-[11px] text-sanctuary-muted">Nektar Kiara & Mahoni</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal mt-2.5">Madu Hitam Pahit Hutan</h3>
+          <p class="text-xs sm:text-sm text-sanctuary-muted mt-1 leading-relaxed">
+            Kaya senyawa alami dari bunga kiara dan mahoni. Sangat baik untuk mempercepat pemulihan imunitas dan terapi kesehatan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG SECTION -->
+  <section id="catalog" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-7 gap-4">
+      <div>
+        <span class="text-sanctuary-clay text-xs font-bold uppercase tracking-widest">Katalog Resmi (12 SKU)</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary-charcoal mt-1">Koleksi Kemasan Kaca & PET</h2>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterProducts('all')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sanctuary-sage text-white transition" data-filter="all">Semua (12)</button>
+        <button onclick="filterProducts('Kaca')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border transition" data-filter="Kaca">Kaca (Goni & Rotan)</button>
+        <button onclick="filterProducts('Plastik')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border transition" data-filter="Plastik">Botol PET</button>
+        <button onclick="filterProducts('Black')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border transition" data-filter="Black">Black Honey</button>
+        <button onclick="filterProducts('Red')" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border transition" data-filter="Red">Red Honey</button>
+      </div>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- LUXURY HAMPERS SECTION -->
+  <section id="hampers" class="py-12 sm:py-16 bg-sanctuary-linen border-y border-sanctuary-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="text-sanctuary-clay text-xs font-bold uppercase tracking-widest">Artisanal & Corporate Gifting</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary-charcoal mt-1">Hampers Baduy Forest Honey</h2>
+        <p class="text-sanctuary-muted text-sm mt-2">
+          Hardbox eksklusif berpita satin bertuliskan <em>Baduy Forest Honey</em>, sendok kayu madu, kartu ucapan, hingga set cangkir smokey glass & kue kering premium.
+        </p>
+      </div>
+
+      <div id="hamperGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8"></div>
+
+      <!-- CUSTOM HAMPER BUILDER -->
+      <div class="bg-white border border-sanctuary-border rounded-2xl p-5 sm:p-6 soft-shadow">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sanctuary-sage">✨ Rakit Custom Hampers</span>
+            <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal">Custom Duo Gift Box (2 x 280g + Honey Dipper)</h3>
+            <p class="text-xs text-sanctuary-muted">Pilih sendiri kombinasi varian madu dan tulis pesan kartu ucapan pribadi.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
+            <select id="customJar1" class="px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-medium">
+              <option value="Red Honey 280g">Jar 1: Red Honey 280g</option>
+              <option value="Black Honey 280g">Jar 1: Black Honey 280g</option>
+            </select>
+            <select id="customJar2" class="px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs font-medium">
+              <option value="Black Honey 280g">Jar 2: Black Honey 280g</option>
+              <option value="Red Honey 280g">Jar 2: Red Honey 280g</option>
+            </select>
+            <input id="customNote" type="text" placeholder="Ucapan kartu (opsional)..." class="px-3 py-2.5 rounded-xl border border-sanctuary-border bg-sanctuary-bg text-xs" />
+          </div>
+          <button onclick="addCustomHamper()" class="bg-sanctuary-sage hover:bg-sanctuary-moss text-white text-xs font-semibold px-5 py-3 rounded-xl transition shrink-0">
+            + Tambah Custom (Rp 265.000)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP SECTION -->
+  <section id="membership" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-sanctuary-sage text-xs font-bold uppercase tracking-widest">Apiary Club Subscriptions</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sanctuary-charcoal mt-1">Langganan Madu Murni Lebih Hemat</h2>
+      <p class="text-sanctuary-muted text-sm mt-2">Aktifkan salah satu paket untuk langsung melihat harga diskon member di seluruh katalog & keranjang.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div id="tierCard-1" class="bg-white border border-sanctuary-border rounded-2xl p-6 flex flex-col justify-between soft-shadow">
+        <div>
+          <span class="text-xs font-bold uppercase text-sanctuary-muted">Tier 1 • Rutin Bulanan</span>
+          <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal mt-1">Rimba Starter</h3>
+          <p class="text-3xl font-bold text-sanctuary-sage mt-2">Diskon 10%</p>
+          <ul class="mt-4 space-y-2 text-xs text-sanctuary-muted">
+            <li>✓ Potongan langsung 10% seluruh katalog</li>
+            <li>✓ Jadwal kirim bulanan fleksibel</li>
+            <li>✓ Prioritas stok panen baru</li>
+          </ul>
+        </div>
+        <button onclick="setMembership('Rimba Starter', 0.10, false, 1)" class="mt-6 w-full py-3 rounded-xl font-semibold text-xs bg-sanctuary-linen hover:bg-sanctuary-sage hover:text-white text-sanctuary-charcoal transition">
+          Aktifkan Rimba Starter (10% OFF)
+        </button>
+      </div>
+
+      <div id="tierCard-2" class="bg-white border-2 border-sanctuary-sage rounded-2xl p-6 flex flex-col justify-between relative soft-shadow">
+        <span class="absolute -top-3 right-5 bg-sanctuary-sage text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">Paling Populer</span>
+        <div>
+          <span class="text-xs font-bold uppercase text-sanctuary-sage">Tier 2 • Keluarga Sehat</span>
+          <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal mt-1">Penjaga Hutan</h3>
+          <p class="text-3xl font-bold text-sanctuary-sage mt-2">Diskon 15%</p>
+          <ul class="mt-4 space-y-2 text-xs text-sanctuary-muted">
+            <li>✓ Potongan langsung 15% madu & hampers</li>
+            <li>✓ Gratis ongkir kurir standar & GoSend</li>
+            <li>✓ Gratis sendok kayu madu eksklusif</li>
+          </ul>
+        </div>
+        <button onclick="setMembership('Penjaga Hutan', 0.15, true, 2)" class="mt-6 w-full py-3 rounded-xl font-semibold text-xs bg-sanctuary-sage hover:bg-sanctuary-moss text-white transition">
+          Aktifkan Penjaga Hutan (15% OFF)
+        </button>
+      </div>
+
+      <div id="tierCard-3" class="bg-white border border-sanctuary-border rounded-2xl p-6 flex flex-col justify-between soft-shadow">
+        <div>
+          <span class="text-xs font-bold uppercase text-sanctuary-clay">Tier 3 • VIP & Corporate</span>
+          <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal mt-1">Suku Dalam Patron</h3>
+          <p class="text-3xl font-bold text-sanctuary-sage mt-2">Diskon 20%</p>
+          <ul class="mt-4 space-y-2 text-xs text-sanctuary-muted">
+            <li>✓ Potongan maksimal 20% seluruh pesanan</li>
+            <li>✓ Gratis ongkir semua kurir + custom pita</li>
+            <li>✓ Penjemputan botol kosong Baduy Circle gratis</li>
+          </ul>
+        </div>
+        <button onclick="setMembership('Suku Dalam Patron', 0.20, true, 3)" class="mt-6 w-full py-3 rounded-xl font-semibold text-xs bg-sanctuary-linen hover:bg-sanctuary-sage hover:text-white text-sanctuary-charcoal transition">
+          Aktifkan VIP Patron (20% OFF)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BADUY CIRCLE RECYCLE SECTION -->
+  <section id="circle" class="py-12 bg-sanctuary-sageLight/60 border-t border-sanctuary-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white border border-sanctuary-border rounded-2xl p-6 grid md:grid-cols-12 gap-5 items-center soft-shadow">
+        <div class="md:col-span-8 space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-sanctuary-sage">♻️ Baduy Circle Program • Eco Refill</span>
+          <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal">Kembalikan Botol Kaca Kosong — Hemat Rp 10.000 / Botol</h3>
+          <p class="text-xs sm:text-sm text-sanctuary-muted leading-relaxed">
+            Berlaku untuk jar kaca <strong>140g & 280g</strong> serta botol kaca jaring rotan <strong>460g & 900g</strong>. Potongan otomatis diterapkan saat checkout.
+          </p>
+        </div>
+        <div class="md:col-span-4 bg-sanctuary-bg p-4 rounded-xl border border-sanctuary-border text-center">
+          <span class="text-xs text-sanctuary-muted block mb-2">Jumlah Botol Kaca Dikembalikan:</span>
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="updateRecycle(-1)" class="w-9 h-9 rounded-lg bg-white border border-sanctuary-border font-bold text-sanctuary-charcoal hover:bg-sanctuary-linen">−</button>
+            <span id="recycleCount" class="text-xl font-bold text-sanctuary-sage w-8">0</span>
+            <button onclick="updateRecycle(1)" class="w-9 h-9 rounded-lg bg-white border border-sanctuary-border font-bold text-sanctuary-charcoal hover:bg-sanctuary-linen">+</button>
+          </div>
+          <p id="recycleSaved" class="text-xs text-sanctuary-sage font-semibold mt-2">Potongan Refill: Rp 0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-sanctuary-border py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-sanctuary-muted">
+      <div>
+        <div class="flex items-center gap-2">
+          <img src="./baduyforesthoney%20logo.png" alt="Logo" class="w-8 h-8 rounded-full border border-sanctuary-border" />
+          <h4 class="font-serif text-xl font-bold text-sanctuary-sage">Baduy Forest Honey</h4>
+        </div>
+        <p class="mt-2 leading-relaxed">
+          Dikemas oleh: <strong>Shaqee Foods, Bandung - Indonesia</strong><br/>
+          Instagram: @baduyforesthoney<br/>
+          Anjuran: Dewasa 1 sdm (2x/hari) • Anak 1 sdm (1x/hari)
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-sanctuary-charcoal uppercase tracking-wider mb-2">Pengiriman & Pembayaran</h4>
+        <p class="leading-relaxed">
+          <strong>Kurir:</stron
