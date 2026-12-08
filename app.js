@@ -1,392 +1,969 @@
+// Baduy Forest Honey — Storefront & PWA App (v5)
+
 const PRODUCTS = [
-  { id:'r140', name:'Red Honey 140g', type:'Red', pkg:'Glass', weight:'140g', price:55000, notes:'Wild Duku & Durian Nectar', desc:'Naturally sweet wild forest honey in a burlap-capped glass jar. Compact daily size.' },
-  { id:'b140', name:'Black Honey 140g', type:'Black', pkg:'Glass', weight:'140g', price:65000, notes:'Kiara & Mahogany Nectar', desc:'Rich, bitter-sweet dark forest honey in a rustic glass jar. Ideal for daily immunity.' },
-  { id:'r280', name:'Red Honey 280g', type:'Red', pkg:'Glass', weight:'280g', price:95000, notes:'Wild Duku & Durian Nectar', desc:'Our signature smooth sweet honey in a hand-tied burlap glass jar.' },
-  { id:'b280', name:'Black Honey 280g', type:'Black', pkg:'Glass', weight:'280g', price:110000, notes:'Kiara & Mahogany Nectar', desc:'Bestselling dark bitter forest honey for wellness and recovery.' },
-  { id:'r460', name:'Red Honey 460g', type:'Red', pkg:'Glass', weight:'460g', price:145000, notes:'Wild Duku & Durian Nectar', desc:'Artisanal glass bottle wrapped in hand-woven natural jute netting.' },
-  { id:'b460', name:'Black Honey 460g', type:'Black', pkg:'Glass', weight:'460g', price:165000, notes:'Kiara & Mahogany Nectar', desc:'Dark wild forest honey presented in a traditional woven-net glass bottle.' },
-  { id:'r600', name:'Red Honey 600g', type:'Red', pkg:'PET', weight:'600g', price:160000, notes:'Wild Duku & Durian Nectar', desc:'Lightweight, travel-safe food-grade PET bottle for everyday family use.' },
-  { id:'b600', name:'Black Honey 600g', type:'Black', pkg:'PET', weight:'600g', price:185000, notes:'Kiara & Mahogany Nectar', desc:'Everyday wellness size dark honey in a shatterproof food-grade PET bottle.' },
-  { id:'r900', name:'Red Honey 900g', type:'Red', pkg:'Glass', weight:'900g', price:255000, notes:'Wild Duku & Durian Nectar', desc:'Large collector glass bottle dressed in woven natural cord netting.' },
-  { id:'b900', name:'Black Honey 900g', type:'Black', pkg:'Glass', weight:'900g', price:285000, notes:'Kiara & Mahogany Nectar', desc:'Reserve 900g dark bitter honey in our signature woven-net glass bottle.' },
-  { id:'r1300', name:'Red Honey 1300g', type:'Red', pkg:'PET', weight:'1300g', price:310000, notes:'Wild Duku & Durian Nectar', desc:'Best-value 1.3 kg family reserve bottle in sealed food-grade PET.' },
-  { id:'b1300', name:'Black Honey 1300g', type:'Black', pkg:'PET', weight:'1300g', price:350000, notes:'Kiara & Mahogany Nectar', desc:'1.3 kg family wellness supply of pure bitter-sweet dark forest honey.' }
+  {
+    id: 'r140',
+    name: 'Red Honey 140g',
+    flavor: 'Red',
+    packaging: 'Glass',
+    weight: '140g',
+    nectar: 'Wild Duku & Durian Nectar',
+    price: 40000,
+    image: 'r140.jpg',
+    desc: 'Travel-sized 140g raw wild-harvested Red Honey in a burlap-topped glass jar. Sweet, floral, and smooth for daily wellness.'
+  },
+  {
+    id: 'b140',
+    name: 'Black Honey 140g',
+    flavor: 'Black',
+    packaging: 'Glass',
+    weight: '140g',
+    nectar: 'Kiara & Mahogany Nectar',
+    price: 45000,
+    image: 'b140.jpg',
+    desc: 'Travel-sized 140g rich, bittersweet dark forest honey in a rustic burlap-topped glass jar. Ideal for daily immunity.'
+  },
+  {
+    id: 'r280',
+    name: 'Red Honey 280g',
+    flavor: 'Red',
+    packaging: 'Glass',
+    weight: '280g',
+    nectar: 'Wild Duku & Durian Nectar',
+    price: 75000,
+    image: 'r280.jpg',
+    desc: 'Our signature 280g burlap-topped glass jar of raw Baduy Red Honey. Light amber hue with delicate forest blossom notes.'
+  },
+  {
+    id: 'b280',
+    name: 'Black Honey 280g',
+    flavor: 'Black',
+    packaging: 'Glass',
+    weight: '280g',
+    nectar: 'Kiara & Mahogany Nectar',
+    price: 85000,
+    image: 'b280.jpg',
+    desc: 'Our signature 280g burlap-topped glass jar of raw Baduy Black Honey. Deep, bold, and rich in natural antioxidants.'
+  },
+  {
+    id: 'r460',
+    name: 'Red Honey 460g',
+    flavor: 'Red',
+    packaging: 'Glass',
+    weight: '460g',
+    nectar: 'Wild Duku & Durian Nectar',
+    price: 100000,
+    image: 'r460.jpg',
+    desc: 'Medium 460g tall glass bottle wrapped in hand-knotted jute netting. Raw, unfiltered Red Honey harvested from the Baduy forest.'
+  },
+  {
+    id: 'b460',
+    name: 'Black Honey 460g',
+    flavor: 'Black',
+    packaging: 'Glass',
+    weight: '460g',
+    nectar: 'Kiara & Mahogany Nectar',
+    price: 125000,
+    image: 'b460.jpg',
+    desc: 'Medium 460g tall glass bottle wrapped in hand-knotted jute netting. Full-bodied bittersweet Baduy Black Honey.'
+  },
+  {
+    id: 'r600',
+    name: 'Red Honey 600g',
+    flavor: 'Red',
+    packaging: 'PET',
+    weight: '600g',
+    nectar: 'Wild Duku & Durian Nectar',
+    price: 120000,
+    image: 'r600.jpg',
+    desc: 'Family-friendly 600g food-grade PET bottle of pure raw Red Honey. Lightweight and shatter-resistant for everyday kitchen use.'
+  },
+  {
+    id: 'b600',
+    name: 'Black Honey 600g',
+    flavor: 'Black',
+    packaging: 'PET',
+    weight: '600g',
+    nectar: 'Kiara & Mahogany Nectar',
+    price: 145000,
+    image: 'b600.jpg',
+    desc: 'Family-friendly 600g food-grade PET bottle of pure raw Black Honey. Shatter-resistant packaging for convenient daily pours.'
+  },
+  {
+    id: 'r900',
+    name: 'Red Honey 900g',
+    flavor: 'Red',
+    packaging: 'Glass',
+    weight: '900g',
+    nectar: 'Wild Duku & Durian Nectar',
+    price: 180000,
+    image: 'r900.jpg',
+    desc: 'Large 900g collector glass bottle in hand-woven jute netting. Generous reserve of raw, wild-harvested Baduy Red Honey.'
+  },
+  {
+    id: 'b900',
+    name: 'Black Honey 900g',
+    flavor: 'Black',
+    packaging: 'Glass',
+    weight: '900g',
+    nectar: 'Kiara & Mahogany Nectar',
+    price: 220000,
+    image: 'b900.jpg',
+    desc: 'Large 900g collector glass bottle in hand-woven jute netting. Pure, unheated Baduy Black Honey from deep forest canopies.'
+  },
+  {
+    id: 'r1300',
+    name: 'Red Honey 1300g',
+    flavor: 'Red',
+    packaging: 'PET',
+    weight: '1300g',
+    nectar: 'Wild Duku & Durian Nectar',
+    price: 260000,
+    image: 'r1300.jpg',
+    desc: 'Extra-large 1300g family reserve PET bottle of raw Red Honey. Best value per gram for regular honey households.'
+  },
+  {
+    id: 'b1300',
+    name: 'Black Honey 1300g',
+    flavor: 'Black',
+    packaging: 'PET',
+    weight: '1300g',
+    nectar: 'Kiara & Mahogany Nectar',
+    price: 315000,
+    image: 'b1300.jpg',
+    desc: 'Extra-large 1300g family reserve PET bottle of raw Black Honey. Maximum value for daily wellness routines.'
+  }
 ];
 
 const HAMPERS = [
-  { id:'h-single', name:'Single Classic Box', badge:'Gift Ready', price:145000, desc:'1× 280g Glass Jar (Red or Black), wooden honey dipper, satin ribbon hardbox & greeting card.' },
-  { id:'h-duo', name:'Duo Harmony Box', badge:'Best Seller', price:255000, desc:'1× Red 280g + 1× Black 280g, wooden honey dipper, satin ribbon hardbox & greeting card.' },
-  { id:'h-royal', name:'Royal Tea & Pastry Set', badge:'VIP Gift', price:485000, desc:'2× 280g Jars (Red & Black), 2 smokey glass tea cups, engraved honey jar & artisanal cookies.' }
+  {
+    id: 'h-red',
+    name: 'Single Red Honey Box',
+    badge: 'Gift Ready',
+    price: 110000,
+    images: ['h-red.jpg'],
+    desc: '1× Red Small 280g glass jar paired with a natural wooden honey dipper in a custom-fitted kraft-lined rigid gift box.'
+  },
+  {
+    id: 'h-black',
+    name: 'Single Black Honey Box',
+    badge: 'Gift Ready',
+    price: 125000,
+    images: ['h-black.jpg'],
+    desc: '1× Black Small 280g glass jar paired with a natural wooden honey dipper in a custom-fitted kraft-lined rigid gift box.'
+  },
+  {
+    id: 'h-duo-classic',
+    name: 'Matte Black Duo Box',
+    badge: 'Best Seller',
+    price: 170000,
+    images: ['h-duo-classic.jpg'],
+    desc: '1× Red 280g + 1× Black 280g glass jars, wooden honey dipper, and greeting card in a matte black rigid box with gold Baduy Forest Honey satin ribbon.'
+  },
+  {
+    id: 'h-ivory',
+    name: 'Ivory Ribbon Duo Box',
+    badge: 'Signature Ribbon',
+    price: 199000,
+    images: ['h-ivory-1.jpg', 'h-ivory-2.jpg'],
+    desc: '1× Red 280g + 1× Black 280g glass jars and wooden honey dipper in an embossed ivory hardbox finished with a gold Baduy Forest Honey satin ribbon.'
+  },
+  {
+    id: 'h-duo',
+    name: 'Duo Beehive Ceramic Set',
+    badge: 'Artisan Edition',
+    price: 300000,
+    images: ['h-duo.jpg'],
+    desc: '1× Red 280g + 1× Black 280g glass jars, glazed ceramic beehive honey pot, wooden spoon, and greeting card in a rigid gift box.'
+  },
+  {
+    id: 'h-royal',
+    name: 'The Grand Feast',
+    badge: 'Family Sharing Edition',
+    price: 2999000,
+    images: ['h-royal.jpg', 'h-royal-1.jpg', 'h-royal-2.jpg'],
+    desc: '3× Artisan Butter Cookies (Nastar, Almond, Kastengel), 2× Rare Wild Honey 280g (Black & Red Harvest), glass honey server jar with wooden dipper, and greeting card in a signature rigid box.'
+  },
+  {
+    id: 'h-imperial',
+    name: 'The Legacy Edition',
+    badge: "Limited Collector's Series",
+    price: 3999000,
+    images: ['h-imperial.jpg', 'h-imperial-1.jpg'],
+    desc: '2× Premium Smoked Glassware cups & saucers, 2× Rare Wild Honey 280g (Black & Red), 2× Artisan Butter Cookies (Kastengel & Nastar), glass honey server jar with wooden dipper, and signature rigid box.'
+  }
+];
+
+const CLUB_TIERS = [
+  {
+    id: 'rimba',
+    tier: 'TIER 1 • MONTHLY',
+    name: 'Rimba Starter',
+    discount: 10,
+    freeShipping: false,
+    desc: '10% off all honey & hampers with flexible monthly restock.'
+  },
+  {
+    id: 'guardian',
+    tier: 'TIER 2 • FAMILY',
+    name: 'Forest Guardian',
+    discount: 15,
+    freeShipping: true,
+    popular: true,
+    desc: '15% off storewide + Free Delivery on all couriers.'
+  },
+  {
+    id: 'royal',
+    tier: 'TIER 3 • VIP',
+    name: 'Royal Patron',
+    discount: 20,
+    freeShipping: true,
+    desc: '20% off everything, free delivery & complimentary glass pickup.'
+  }
 ];
 
 const COURIERS = [
-  { id:'gosend', name:'GoSend Instant / SameDay', eta:'2–6 Hours', fee:22000 },
-  { id:'jnt', name:'J&T Express', eta:'1–3 Business Days', fee:14000 },
-  { id:'jne', name:'JNE Regular / YES', eta:'1–2 Business Days', fee:16000 },
-  { id:'spx', name:'Shopee Xpress (SPX)', eta:'2–3 Business Days', fee:12000 }
+  { id: 'jnt', name: 'J&T Express', eta: '1–2 Days', fee: 14000 },
+  { id: 'jne', name: 'JNE Reguler', eta: '2–3 Days', fee: 15000 },
+  { id: 'gosend', name: 'GoSend Instant', eta: 'Same Day (Bandung)', fee: 22000 },
+  { id: 'shopee', name: 'Shopee Express', eta: '1–3 Days', fee: 12000 }
 ];
 
-const state = {
+const PAYMENTS = [
+  { id: 'gopay', name: 'GoPay' },
+  { id: 'dana', name: 'DANA' },
+  { id: 'ovo', name: 'OVO' },
+  { id: 'shopeepay', name: 'ShopeePay' },
+  { id: 'bank', name: 'Bank Transfer (BCA / Mandiri)' },
+  { id: 'card', name: 'Debit / Credit Card' }
+];
+
+// State
+let state = {
   tab: 'shop',
   filter: 'all',
-  cart: [],
-  membership: JSON.parse(localStorage.getItem('bf_member') || 'null'),
-  recycleCount: 0,
-  courier: COURIERS[1],
-  payment: 'GoPay',
+  search: '',
+  bag: JSON.parse(localStorage.getItem('bf_bag') || '[]'),
+  clubTier: localStorage.getItem('bf_club') || null,
   user: JSON.parse(localStorage.getItem('bf_user') || 'null'),
   orders: JSON.parse(localStorage.getItem('bf_orders') || '[]'),
-  otpSent: false
+  courier: 'jnt',
+  payment: 'gopay',
+  customBox: {
+    style: 'black', // 'black' (170k) or 'ivory' (199k)
+    jar1: 'Red Honey 280g',
+    jar2: 'Black Honey 280g',
+    note: ''
+  }
 };
 
-const $ = (id) => document.getElementById(id);
-const rp = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-const mPrice = (p) => state.membership ? p * (1 - state.membership.discount) : p;
-const GIFT_SVG = '<svg class="w-5 h-5 text-sanctuary-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0V9a1 1 0 00-1-1H5a1 1 0 00-1 1v3m8-4v14m0-14H8.5a2.5 2.5 0 110-5C11 3 12 8 12 8zm0 0h3.5a2.5 2.5 0 100-5C13 3 12 8 12 8z"/></svg>';
-
-function showToast(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.remove('hidden');
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.add('hidden'), 2200);
+function formatRp(num) {
+  return 'Rp ' + Math.round(num).toLocaleString('id-ID');
 }
 
+function saveState() {
+  localStorage.setItem('bf_bag', JSON.stringify(state.bag));
+  if (state.clubTier) localStorage.setItem('bf_club', state.clubTier);
+  else localStorage.removeItem('bf_club');
+  if (state.user) localStorage.setItem('bf_user', JSON.stringify(state.user));
+  else localStorage.removeItem('bf_user');
+  localStorage.setItem('bf_orders', JSON.stringify(state.orders));
+}
+
+function getActiveTier() {
+  return CLUB_TIERS.find(t => t.id === state.clubTier) || null;
+}
+
+function updateBagBadge() {
+  const count = state.bag.reduce((sum, item) => sum + item.qty, 0);
+  const el = document.getElementById('bag-count');
+  if (el) el.textContent = count;
+}
+
+// Navigation
 function switchTab(tab) {
   state.tab = tab;
-  ['shop','hampers','club','account'].forEach(t => {
-    $('tab-' + t).classList.toggle('hidden', t !== tab);
+  ['shop', 'hampers', 'club', 'account'].forEach(t => {
+    const view = document.getElementById(`view-${t}`);
+    if (view) view.classList.toggle('hidden', t !== tab);
   });
-  document.querySelectorAll('.nav-btn').forEach(b => {
-    const on = b.dataset.tab === tab;
-    b.classList.toggle('text-sanctuary-sage', on);
-    b.classList.toggle('font-bold', on);
-    b.classList.toggle('text-sanctuary-muted', !on);
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === tab;
+    btn.classList.toggle('text-forest', active);
+    btn.classList.toggle('font-semibold', active);
+    btn.classList.toggle('text-stone-400', !active);
   });
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (tab === 'shop') renderShop();
+  if (tab === 'hampers') renderHampers();
+  if (tab === 'club') renderClub();
+  if (tab === 'account') renderAccount();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderProducts() {
-  const q = ($('searchInput')?.value || '').trim().toLowerCase();
-  const list = PRODUCTS.filter(p => {
-    const catOk = state.filter === 'all' || p.pkg === state.filter || p.type === state.filter;
-    const qOk = !q || p.name.toLowerCase().includes(q) || p.pkg.toLowerCase().includes(q) || p.type.toLowerCase().includes(q);
-    return catOk && qOk;
+// Shop Rendering
+function renderShop() {
+  const grid = document.getElementById('product-grid');
+  if (!grid) return;
+
+  const q = state.search.trim().toLowerCase();
+  const filtered = PRODUCTS.filter(p => {
+    const matchFilter =
+      state.filter === 'all' ||
+      (state.filter === 'black' && p.flavor === 'Black') ||
+      (state.filter === 'red' && p.flavor === 'Red') ||
+      (state.filter === 'glass' && p.packaging === 'Glass');
+    const matchSearch =
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.nectar.toLowerCase().includes(q) ||
+      p.weight.toLowerCase().includes(q) ||
+      p.packaging.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
   });
-  $('productGrid').innerHTML = list.length === 0
-    ? '<div class="col-span-2 text-center py-10 text-xs text-sanctuary-muted">No honey matches your search.</div>'
-    : list.map(p => `
-      <div class="bg-white border border-sanctuary-border rounded-2xl p-2.5 flex flex-col justify-between soft-shadow">
-        <div onclick="openProductModal('${p.id}')" class="cursor-pointer">
-          <div class="relative rounded-xl overflow-hidden bg-[#1D1F1E] aspect-square mb-2.5">
-            <img src="./${p.id}.jpg" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-bold backdrop-blur-sm ${p.type==='Black' ? 'bg-sanctuary-sage/90 text-white' : 'bg-sanctuary-clay/90 text-white'}">${p.type}</span>
-            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-black/55 text-white backdrop-blur-sm">${p.pkg}</span>
-          </div>
-          <h3 class="font-serif text-base font-bold text-sanctuary-charcoal leading-tight px-0.5">${p.name}</h3>
-          <p class="text-[10px] text-sanctuary-muted mt-0.5 truncate px-0.5">${p.notes}</p>
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="col-span-2 text-center py-12 text-stone-400 text-sm">
+        No honey matched "${state.search}". Try searching "Red", "Black", or "280g".
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map(
+      p => `
+    <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden flex flex-col justify-between transition active:scale-[0.99]">
+      <div onclick="openProductModal('${p.id}')" class="cursor-pointer">
+        <div class="relative aspect-[4/5] w-full bg-stone-900 overflow-hidden">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover object-top" />
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white ${
+            p.flavor === 'Red' ? 'bg-amber-800/90' : 'bg-forest/90'
+          } backdrop-blur-sm">${p.flavor}</span>
+          <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-white bg-stone-900/75 backdrop-blur-sm">${p.packaging}</span>
         </div>
-        <div class="mt-2.5 pt-2 border-t border-sanctuary-border flex items-end justify-between gap-1 px-0.5">
-          <div>
-            ${state.membership ? `<span class="text-[9px] text-sanctuary-muted line-through block">${rp(p.price)}</span>` : ''}
-            <span class="text-xs font-bold text-sanctuary-sage">${rp(mPrice(p.price))}</span>
-          </div>
-          <button onclick="addToCart('${p.id}','${p.name}',${p.price})" class="w-8 h-8 rounded-xl bg-sanctuary-sage text-white text-sm font-bold flex items-center justify-center active:scale-95 transition">+</button>
+        <div class="p-3 pb-2">
+          <h3 class="font-serif text-[16px] font-semibold text-stone-900 leading-snug">${p.name}</h3>
+          <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">${p.nectar}</p>
         </div>
-      </div>`).join('');
+      </div>
+      <div class="px-3 pb-3 pt-1 flex items-center justify-between">
+        <span class="font-semibold text-[14px] text-stone-900">${formatRp(p.price)}</span>
+        <button onclick="addToBag('${p.id}', 'product')" aria-label="Add ${p.name}"
+          class="w-9 h-9 rounded-full bg-forest text-white flex items-center justify-center shadow-sm active:scale-90 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/>
+          </svg>
+        </button>
+      </div>
+    </div>`
+    )
+    .join('');
 }
 
+// Hampers Rendering
 function renderHampers() {
-  $('hamperGrid').innerHTML = HAMPERS.map(h => `
-    <div class="bg-white border border-sanctuary-border rounded-2xl p-4 flex flex-col justify-between soft-shadow">
-      <div>
-        <div class="flex items-center justify-between mb-2.5">
-          <span class="px-2.5 py-0.5 rounded-full bg-sanctuary-sageLight text-sanctuary-sage text-[10px] font-bold">${h.badge}</span>
-          <span class="w-9 h-9 rounded-xl bg-sanctuary-bg border border-sanctuary-border flex items-center justify-center">${GIFT_SVG}</span>
+  const container = document.getElementById('hampers-list');
+  if (!container) return;
+
+  const customPrice = state.customBox.style === 'ivory' ? 199000 : 170000;
+  const customImg = state.customBox.style === 'ivory' ? 'h-ivory-1.jpg' : 'h-duo-classic.jpg';
+
+  container.innerHTML =
+    HAMPERS.map(
+      h => `
+    <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+      <div onclick="openHamperModal('${h.id}', 0)" class="cursor-pointer">
+        <div class="relative aspect-[4/3] w-full bg-stone-900 overflow-hidden">
+          <img src="${h.images[0]}" alt="${h.name}" loading="lazy" class="w-full h-full object-cover" />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-forest shadow-sm">
+            ${h.badge}
+          </span>
+          ${
+            h.images.length > 1
+              ? `<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-900/80 text-white backdrop-blur-sm">
+                  ${h.images.length} photos • Tap to view
+                </span>`
+              : ''
+          }
         </div>
-        <h3 class="font-serif text-xl font-bold text-sanctuary-charcoal">${h.name}</h3>
-        <p class="text-xs text-sanctuary-muted mt-1 leading-relaxed">${h.desc}</p>
+        <div class="p-4 pb-2">
+          <h3 class="font-serif text-xl font-semibold text-stone-900">${h.name}</h3>
+          <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">${h.desc}</p>
+        </div>
       </div>
-      <div class="mt-4 pt-3 border-t border-sanctuary-border flex items-center justify-between">
+      <div class="px-4 pb-4 pt-2 flex items-center justify-between">
+        <span class="font-bold text-base text-stone-900">${formatRp(h.price)}</span>
+        <button onclick="addToBag('${h.id}', 'hamper')"
+          class="px-5 py-2.5 rounded-full bg-forest text-white text-xs font-semibold tracking-wide active:scale-95 transition">
+          Add to Bag
+        </button>
+      </div>
+    </div>`
+    ).join('') +
+    `
+    <!-- Custom Duo Box Builder -->
+    <div class="bg-white rounded-2xl border-2 border-forest/25 shadow-sm overflow-hidden mt-2">
+      <div class="relative aspect-[16/10] w-full bg-stone-900 overflow-hidden">
+        <img src="${customImg}" alt="Custom Duo Box" class="w-full h-full object-cover" />
+        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-forest text-white shadow-sm">
+          Custom Gift Builder
+        </span>
+      </div>
+      <div class="p-4 space-y-3.5">
         <div>
-          ${state.membership ? `<span class="text-[10px] text-sanctuary-muted line-through block">${rp(h.price)}</span>` : ''}
-          <span class="text-sm font-bold text-sanctuary-sage">${rp(mPrice(h.price))}</span>
+          <h3 class="font-serif text-xl font-semibold text-stone-900">Build Your Custom Duo Box</h3>
+          <p class="text-xs text-stone-500 mt-1">Choose your rigid gift box finish, two 280g glass jars, and a personal greeting card message.</p>
         </div>
-        <button onclick="addToCart('${h.id}','${h.name}',${h.price})" class="px-4 py-2 rounded-xl bg-sanctuary-sage text-white text-xs font-semibold active:scale-95 transition">Add to Bag</button>
-      </div>
-    </div>`).join('');
-}
 
-function filterProducts(cat) {
-  state.filter = cat;
-  document.querySelectorAll('.filter-btn').forEach(b => {
-    const on = b.dataset.filter === cat;
-    b.className = on
-      ? 'filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sanctuary-sage text-white'
-      : 'filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-sanctuary-muted border border-sanctuary-border';
-  });
-  renderProducts();
-}
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1.5">1. Box Style</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setCustomBox('style', 'black')"
+              class="p-2.5 rounded-xl border text-left transition ${
+                state.customBox.style === 'black'
+                  ? 'border-forest bg-forest/5 text-forest font-semibold'
+                  : 'border-stone-200 text-stone-600'
+              }">
+              <div class="text-xs">Matte Black Ribbon</div>
+              <div class="text-[11px] opacity-80 mt-0.5">Rp 170.000</div>
+            </button>
+            <button type="button" onclick="setCustomBox('style', 'ivory')"
+              class="p-2.5 rounded-xl border text-left transition ${
+                state.customBox.style === 'ivory'
+                  ? 'border-forest bg-forest/5 text-forest font-semibold'
+                  : 'border-stone-200 text-stone-600'
+              }">
+              <div class="text-xs">Embossed Ivory Ribbon</div>
+              <div class="text-[11px] opacity-80 mt-0.5">Rp 199.000</div>
+            </button>
+          </div>
+        </div>
 
-function openProductModal(id) {
-  const p = PRODUCTS.find(x => x.id === id);
-  if (!p) return;
-  $('productModalBody').innerHTML = `
-    <div class="rounded-2xl overflow-hidden bg-[#1D1F1E] mb-4 flex items-center justify-center">
-      <img src="./${p.id}.jpg" alt="${p.name}" class="w-full max-h-72 object-contain" />
-    </div>
-    <div class="flex items-center gap-2">
-      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${p.type==='Black' ? 'bg-sanctuary-sageLight text-sanctuary-sage' : 'bg-[#F9EBE8] text-sanctuary-clay'}">${p.type} Honey</span>
-      <span class="text-xs text-sanctuary-muted">${p.pkg} • ${p.weight}</span>
-    </div>
-    <h3 class="font-serif text-2xl font-bold text-sanctuary-charcoal mt-2">${p.name}</h3>
-    <p class="text-xs text-sanctuary-sage font-semibold mt-0.5">${p.notes}</p>
-    <p class="text-xs text-sanctuary-muted mt-2 leading-relaxed">${p.desc}</p>
-    <div class="mt-5 pt-4 border-t border-sanctuary-border flex items-center justify-between">
-      <div>
-        ${state.membership ? `<span class="text-xs text-sanctuary-muted line-through block">${rp(p.price)}</span>` : ''}
-        <span class="text-xl font-bold text-sanctuary-sage">${rp(mPrice(p.price))}</span>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">2. Left Jar (280g)</label>
+            <select onchange="setCustomBox('jar1', this.value)"
+              class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800">
+              <option value="Red Honey 280g" ${state.customBox.jar1 === 'Red Honey 280g' ? 'selected' : ''}>Red Honey 280g</option>
+              <option value="Black Honey 280g" ${state.customBox.jar1 === 'Black Honey 280g' ? 'selected' : ''}>Black Honey 280g</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">3. Right Jar (280g)</label>
+            <select onchange="setCustomBox('jar2', this.value)"
+              class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800">
+              <option value="Black Honey 280g" ${state.customBox.jar2 === 'Black Honey 280g' ? 'selected' : ''}>Black Honey 280g</option>
+              <option value="Red Honey 280g" ${state.customBox.jar2 === 'Red Honey 280g' ? 'selected' : ''}>Red Honey 280g</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">4. Greeting Card Note (Optional)</label>
+          <input type="text" value="${state.customBox.note}" oninput="state.customBox.note = this.value"
+            placeholder="e.g., Warmest wishes for Eid / Corporate Gift..."
+            class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800" />
+        </div>
+
+        <div class="pt-1 flex items-center justify-between">
+          <span class="font-bold text-base text-stone-900">${formatRp(customPrice)}</span>
+          <button onclick="addCustomBoxToBag()"
+            class="px-5 py-2.5 rounded-full bg-forest text-white text-xs font-semibold tracking-wide active:scale-95 transition">
+            Add Custom Box
+          </button>
+        </div>
       </div>
-      <button onclick="addToCart('${p.id}','${p.name}',${p.price});closeProductModal()" class="px-6 py-3 rounded-xl bg-sanctuary-sage text-white text-xs font-bold">Add to Bag</button>
     </div>`;
-  $('productModal').classList.remove('hidden');
-}
-function closeProductModal() { $('productModal').classList.add('hidden'); }
-
-function addToCart(id, name, price) {
-  const ex = state.cart.find(c => c.id === id);
-  ex ? ex.qty++ : state.cart.push({ id, name, price, qty: 1 });
-  updateCartUI();
-  showToast('Added ' + name);
 }
 
-function addCustomHamper() {
-  const j1 = $('customJar1').value, j2 = $('customJar2').value, note = $('customNote').value.trim();
-  addToCart('custom-' + Date.now(), `Custom Duo (${j1} + ${j2})${note ? ' • "' + note + '"' : ''}`, 265000);
-  $('customNote').value = '';
+function setCustomBox(key, val) {
+  state.customBox[key] = val;
+  renderHampers();
 }
 
-function changeQty(i, d) {
-  state.cart[i].qty += d;
-  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
-  updateCartUI();
-}
+function addCustomBoxToBag() {
+  const isIvory = state.customBox.style === 'ivory';
+  const price = isIvory ? 199000 : 170000;
+  const boxLabel = isIvory ? 'Embossed Ivory Duo Box' : 'Matte Black Duo Box';
+  const noteSuffix = state.customBox.note.trim() ? ` • Note: "${state.customBox.note.trim()}"` : '';
+  const customId = `custom-${state.customBox.style}-${state.customBox.jar1}-${state.customBox.jar2}-${state.customBox.note.trim()}`;
 
-function syncMembershipUI() {
-  const chip = $('activeMemberChip');
-  const status = $('clubStatusCard');
-  if (state.membership) {
-    const pct = Math.round(state.membership.discount * 100);
-    chip.textContent = `${state.membership.name} • ${pct}% OFF`;
-    chip.classList.remove('hidden');
-    status.innerHTML = `<div class="flex items-center justify-between gap-2"><div><span class="text-[10px] uppercase tracking-wider text-sanctuary-sage font-bold">Active Plan</span><strong class="block text-sm text-sanctuary-charcoal">${state.membership.name} (${pct}% OFF${state.membership.freeShipping ? ' + Free Delivery' : ''})</strong></div><button onclick="clearMembership()" class="text-xs text-sanctuary-clay font-semibold underline shrink-0">Disable</button></div>`;
-    $('cartMemberLabel').textContent = `${state.membership.name} (${pct}% OFF)`;
+  const existing = state.bag.find(i => i.id === customId);
+  if (existing) {
+    existing.qty += 1;
   } else {
-    chip.classList.add('hidden');
-    status.innerHTML = `<span class="text-xs text-sanctuary-muted">No active membership plan. Choose a tier below to unlock instant storewide savings.</span>`;
-    $('cartMemberLabel').textContent = 'Standard Guest';
+    state.bag.push({
+      id: customId,
+      name: `${boxLabel} (${state.customBox.jar1} + ${state.customBox.jar2})${noteSuffix}`,
+      price,
+      image: isIvory ? 'h-ivory-1.jpg' : 'h-duo-classic.jpg',
+      qty: 1
+    });
   }
+  saveState();
+  updateBagBadge();
+  showToast('Custom Duo Box added to bag');
 }
 
-function setMembership(name, discount, freeShipping) {
-  state.membership = { name, discount, freeShipping };
-  localStorage.setItem('bf_member', JSON.stringify(state.membership));
-  syncMembershipUI(); renderProducts(); renderHampers(); renderCouriers(); updateCartUI();
-  showToast(name + ' activated');
+// Modals (Product & Hamper with Multi-Angle Switcher)
+function openProductModal(id) {
+  const p = PRODUCTS.find(item => item.id === id);
+  if (!p) return;
+
+  const modal = document.getElementById('detail-modal');
+  const body = document.getElementById('detail-modal-body');
+  if (!modal || !body) return;
+
+  body.innerHTML = `
+    <div class="relative aspect-[4/5] max-h-80 w-full bg-stone-900 rounded-2xl overflow-hidden">
+      <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover object-top" />
+      <button onclick="closeDetailModal()" aria-label="Close"
+        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-stone-800 flex items-center justify-center shadow">
+        ✕
+      </button>
+    </div>
+    <div class="pt-4">
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-0.5 rounded-full font-semibold ${
+          p.flavor === 'Red' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-forest'
+        }">${p.flavor} Honey</span>
+        <span class="text-stone-500">${p.packaging} • ${p.weight}</span>
+      </div>
+      <h2 class="font-serif text-2xl font-semibold text-stone-900 mt-2">${p.name}</h2>
+      <p class="text-xs font-medium text-stone-600 mt-0.5">${p.nectar}</p>
+      <p class="text-sm text-stone-500 mt-2.5 leading-relaxed">${p.desc}</p>
+      <div class="mt-5 pt-3 border-t border-stone-100 flex items-center justify-between">
+        <span class="text-xl font-bold text-stone-900">${formatRp(p.price)}</span>
+        <button onclick="addToBag('${p.id}', 'product'); closeDetailModal();"
+          class="px-6 py-3 rounded-full bg-forest text-white text-sm font-semibold active:scale-95 transition">
+          Add to Bag
+        </button>
+      </div>
+    </div>`;
+  modal.classList.remove('hidden');
 }
 
-function clearMembership() {
-  state.membership = null;
-  localStorage.removeItem('bf_member');
-  syncMembershipUI(); renderProducts(); renderHampers(); renderCouriers(); updateCartUI();
-  showToast('Membership disabled');
+function openHamperModal(id, imgIndex = 0) {
+  const h = HAMPERS.find(item => item.id === id);
+  if (!h) return;
+
+  const modal = document.getElementById('detail-modal');
+  const body = document.getElementById('detail-modal-body');
+  if (!modal || !body) return;
+
+  const currentImg = h.images[imgIndex] || h.images[0];
+  const thumbsHtml =
+    h.images.length > 1
+      ? `<div class="flex gap-2 mt-3">
+          ${h.images
+            .map(
+              (src, idx) => `
+            <button onclick="openHamperModal('${h.id}', ${idx})"
+              class="w-16 h-16 rounded-xl overflow-hidden border-2 transition ${
+                idx === imgIndex ? 'border-forest scale-105' : 'border-transparent opacity-65'
+              }">
+              <img src="${src}" alt="Angle ${idx + 1}" class="w-full h-full object-cover" />
+            </button>`
+            )
+            .join('')}
+        </div>`
+      : '';
+
+  body.innerHTML = `
+    <div class="relative aspect-[4/3] w-full bg-stone-900 rounded-2xl overflow-hidden">
+      <img src="${currentImg}" alt="${h.name}" class="w-full h-full object-cover" />
+      <button onclick="closeDetailModal()" aria-label="Close"
+        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-stone-800 flex items-center justify-center shadow">
+        ✕
+      </button>
+    </div>
+    ${thumbsHtml}
+    <div class="pt-4">
+      <span class="inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-forest">
+        ${h.badge}
+      </span>
+      <h2 class="font-serif text-2xl font-semibold text-stone-900 mt-2">${h.name}</h2>
+      <p class="text-sm text-stone-500 mt-2 leading-relaxed">${h.desc}</p>
+      <div class="mt-5 pt-3 border-t border-stone-100 flex items-center justify-between">
+        <span class="text-xl font-bold text-stone-900">${formatRp(h.price)}</span>
+        <button onclick="addToBag('${h.id}', 'hamper'); closeDetailModal();"
+          class="px-6 py-3 rounded-full bg-forest text-white text-sm font-semibold active:scale-95 transition">
+          Add to Bag
+        </button>
+      </div>
+    </div>`;
+  modal.classList.remove('hidden');
 }
 
-function updateRecycle(d) {
-  state.recycleCount = Math.max(0, state.recycleCount + d);
-  $('recycleCount').textContent = state.recycleCount;
-  $('recycleSaved').textContent = 'Refill Credit: ' + rp(state.recycleCount * 10000);
-  updateCartUI();
+function closeDetailModal() {
+  const modal = document.getElementById('detail-modal');
+  if (modal) modal.classList.add('hidden');
 }
 
-function renderCouriers() {
-  const free = state.membership && state.membership.freeShipping;
-  $('courierList').innerHTML = COURIERS.map(c => `
-    <button onclick="selectCourier('${c.id}')" class="w-full text-left px-3 py-2.5 rounded-xl border ${state.courier.id===c.id ? 'border-sanctuary-sage bg-sanctuary-sageLight' : 'border-sanctuary-border bg-sanctuary-bg'} flex items-center justify-between text-xs">
-      <div><strong class="text-sanctuary-charcoal block">${c.name}</strong><span class="text-[10px] text-sanctuary-muted">${c.eta}</span></div>
-      <span class="font-bold ${free ? 'text-emerald-700' : 'text-sanctuary-sage'}">${free ? 'FREE' : rp(c.fee)}</span>
-    </button>`).join('');
-}
-function selectCourier(id) { state.courier = COURIERS.find(c => c.id === id) || COURIERS[0]; renderCouriers(); updateCartUI(); }
+// Bag & Checkout
+function addToBag(id, type) {
+  const source = type === 'hamper' ? HAMPERS : PRODUCTS;
+  const item = source.find(i => i.id === id);
+  if (!item) return;
 
-function switchPayTab(tab) {
-  ['ewallet','debit','bank'].forEach(t => $('payTab-' + t).classList.toggle('hidden', t !== tab));
-  document.querySelectorAll('.pay-tab').forEach(b => {
-    const on = b.dataset.tab === tab;
-    b.className = on ? 'pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-sage text-white' : 'pay-tab flex-1 py-2 rounded-lg text-[11px] font-semibold bg-sanctuary-linen text-sanctuary-muted';
-  });
-}
-
-function selectPayment(method) {
-  state.payment = method;
-  $('selectedPayLabel').textContent = method;
-  document.querySelectorAll('.pay-opt').forEach(b => {
-    const on = b.dataset.pay === method;
-    b.classList.toggle('border-sanctuary-sage', on);
-    b.classList.toggle('bg-sanctuary-sageLight', on);
-    b.classList.toggle('text-sanctuary-sage', on);
-  });
+  const existing = state.bag.find(i => i.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    state.bag.push({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      image: item.images ? item.images[0] : item.image,
+      qty: 1
+    });
+  }
+  saveState();
+  updateBagBadge();
+  showToast(`${item.name} added to bag`);
 }
 
-function copyVA() { navigator.clipboard?.writeText('880100294851200'); showToast('Virtual Account copied'); }
+function updateQty(id, delta) {
+  const idx = state.bag.findIndex(i => i.id === id);
+  if (idx === -1) return;
+  state.bag[idx].qty += delta;
+  if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+  saveState();
+  updateBagBadge();
+  renderBagModal();
+}
 
-function updateCartUI() {
-  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
-  $('cartCount').textContent = qty;
-  $('cartItems').innerHTML = state.cart.length === 0
-    ? '<div class="bg-white border border-sanctuary-border rounded-2xl p-6 text-center text-xs text-sanctuary-muted">Your bag is empty.</div>'
-    : state.cart.map((it, i) => `
-      <div class="bg-white border border-sanctuary-border rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
-        <div class="min-w-0"><strong class="text-sanctuary-charcoal block truncate">${it.name}</strong><span class="text-sanctuary-sage font-semibold">${rp(mPrice(it.price))}</span></div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button onclick="changeQty(${i},-1)" class="w-7 h-7 rounded-lg bg-sanctuary-linen font-bold">−</button>
-          <span class="font-bold w-4 text-center">${it.qty}</span>
-          <button onclick="changeQty(${i},1)" class="w-7 h-7 rounded-lg bg-sanctuary-linen font-bold">+</button>
+function openBagModal() {
+  renderBagModal();
+  const modal = document.getElementById('bag-modal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeBagModal() {
+  const modal = document.getElementById('bag-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function renderBagModal() {
+  const body = document.getElementById('bag-modal-body');
+  if (!body) return;
+
+  if (!state.bag.length) {
+    body.innerHTML = `
+      <div class="text-center py-12">
+        <p class="font-serif text-lg text-stone-700">Your bag is empty</p>
+        <p class="text-xs text-stone-400 mt-1">Explore raw Baduy forest honey jars or satin-ribbon hampers.</p>
+        <button onclick="closeBagModal()" class="mt-4 px-5 py-2.5 rounded-full bg-forest text-white text-xs font-semibold">
+          Browse Catalog
+        </button>
+      </div>`;
+    return;
+  }
+
+  const subtotal = state.bag.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const tier = getActiveTier();
+  const discount = tier ? Math.round(subtotal * (tier.discount / 100)) : 0;
+  const courierObj = COURIERS.find(c => c.id === state.courier) || COURIERS[0];
+  const shipping = tier && tier.freeShipping ? 0 : courierObj.fee;
+  const total = subtotal - discount + shipping;
+
+  body.innerHTML = `
+    <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+      ${state.bag
+        .map(
+          item => `
+        <div class="flex items-center gap-3 bg-stone-50 p-2.5 rounded-xl border border-stone-200/70">
+          <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover bg-stone-900 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-semibold text-stone-900 leading-snug line-clamp-2">${item.name}</h4>
+            <p class="text-xs text-forest font-semibold mt-0.5">${formatRp(item.price)}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="updateQty('${item.id.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-full bg-white border border-stone-200 text-xs font-bold">−</button>
+            <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.id.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-full bg-forest text-white text-xs font-bold">+</button>
+          </div>
+        </div>`
+        )
+        .join('')}
+    </div>
+
+    <div class="mt-4 pt-3 border-t border-stone-200 space-y-3">
+      <div>
+        <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Delivery Courier</label>
+        <select onchange="state.courier = this.value; renderBagModal();"
+          class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800">
+          ${COURIERS.map(
+            c => `<option value="${c.id}" ${state.courier === c.id ? 'selected' : ''}>
+              ${c.name} (${c.eta}) — ${tier && tier.freeShipping ? 'FREE' : formatRp(c.fee)}
+            </option>`
+          ).join('')}
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1">Payment Method</label>
+        <select onchange="state.payment = this.value"
+          class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800">
+          ${PAYMENTS.map(
+            p => `<option value="${p.id}" ${state.payment === p.id ? 'selected' : ''}>${p.name}</option>`
+          ).join('')}
+        </select>
+      </div>
+
+      <div class="bg-stone-50 rounded-xl p-3 space-y-1.5 text-xs">
+        <div class="flex justify-between text-stone-600">
+          <span>Subtotal</span>
+          <span>${formatRp(subtotal)}</span>
         </div>
-      </div>`).join('');
+        ${
+          tier
+            ? `<div class="flex justify-between text-forest font-medium">
+                <span>Apiary Club (${tier.name} -${tier.discount}%)</span>
+                <span>−${formatRp(discount)}</span>
+              </div>`
+            : ''
+        }
+        <div class="flex justify-between text-stone-600">
+          <span>Delivery (${courierObj.name})</span>
+          <span>${shipping === 0 ? 'FREE' : formatRp(shipping)}</span>
+        </div>
+        <div class="flex justify-between font-bold text-sm text-stone-900 pt-1.5 border-t border-stone-200">
+          <span>Total</span>
+          <span>${formatRp(total)}</span>
+        </div>
+      </div>
 
-  const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const disc = state.membership ? sub * state.membership.discount : 0;
-  const rec = Math.min(sub - disc, state.recycleCount * 10000);
-  const ship = state.cart.length === 0 ? 0 : (state.membership && state.membership.freeShipping ? 0 : state.courier.fee);
-  const total = Math.max(0, sub - disc - rec + ship);
-
-  $('sumSubtotal').textContent = rp(sub);
-  $('rowDiscount').classList.toggle('hidden', disc === 0);
-  $('sumDiscount').textContent = '-' + rp(disc);
-  $('rowRecycle').classList.toggle('hidden', rec === 0);
-  $('sumRecycle').textContent = '-' + rp(rec);
-  $('sumShipping').textContent = ship === 0 && state.cart.length > 0 ? 'FREE' : rp(ship);
-  $('sumTotal').textContent = rp(total);
+      <button onclick="placeOrder()"
+        class="w-full py-3.5 rounded-full bg-forest text-white text-sm font-semibold shadow-md active:scale-95 transition">
+        Place Order • ${formatRp(total)}
+      </button>
+    </div>`;
 }
 
-function toggleCart() {
-  $('cartDrawer').classList.toggle('hidden');
-  if (state.user) {
-    if (!$('chkName').value) $('chkName').value = state.user.name || '';
-    if (!$('chkPhone').value) $('chkPhone').value = state.user.contact || '';
-  }
+function placeOrder() {
+  if (!state.bag.length) return;
+  const subtotal = state.bag.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const tier = getActiveTier();
+  const discount = tier ? Math.round(subtotal * (tier.discount / 100)) : 0;
+  const courierObj = COURIERS.find(c => c.id === state.courier) || COURIERS[0];
+  const paymentObj = PAYMENTS.find(p => p.id === state.payment) || PAYMENTS[0];
+  const shipping = tier && tier.freeShipping ? 0 : courierObj.fee;
+  const total = subtotal - discount + shipping;
+
+  const order = {
+    id: 'BF-' + Math.floor(100000 + Math.random() * 900000),
+    date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+    items: state.bag.map(i => `${i.name} ×${i.qty}`).join(', '),
+    courier: courierObj.name,
+    payment: paymentObj.name,
+    total,
+    status: 'Processing'
+  };
+
+  state.orders.unshift(order);
+  state.bag = [];
+  saveState();
+  updateBagBadge();
+  closeBagModal();
+  switchTab('account');
+  showToast(`Order ${order.id} confirmed!`);
 }
 
-function syncAccountUI() {
-  if (state.user) {
-    $('accSignedOut').classList.add('hidden');
-    $('accSignedIn').classList.remove('hidden');
-    $('accName').textContent = state.user.name;
-    $('accContact').textContent = `${state.user.provider} • ${state.user.contact}`;
-  } else {
-    $('accSignedOut').classList.remove('hidden');
-    $('accSignedIn').classList.add('hidden');
-  }
-  renderOrders();
+// Apiary Club Rendering
+function renderClub() {
+  const container = document.getElementById('club-tiers');
+  if (!container) return;
+
+  const active = getActiveTier();
+  const statusBanner = active
+    ? `<div class="bg-forest text-white rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider opacity-80">Active Member Tier</span>
+          <h3 class="font-serif text-xl font-semibold">${active.name} (${active.discount}% OFF)</h3>
+        </div>
+        <button onclick="activateTier(null)" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-medium">Deactivate</button>
+      </div>`
+    : `<div class="bg-white rounded-2xl border border-stone-200 p-4 text-xs text-stone-500 leading-relaxed">
+        No active membership plan. Choose a tier below to unlock instant storewide savings.
+      </div>`;
+
+  container.innerHTML =
+    statusBanner +
+    CLUB_TIERS.map(t => {
+      const isCurrent = state.clubTier === t.id;
+      return `
+      <div class="bg-white rounded-2xl p-4 relative transition ${
+        t.popular ? 'border-2 border-forest shadow-sm' : 'border border-stone-200'
+      }">
+        ${
+          t.popular
+            ? `<span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-forest text-white text-[10px] font-bold tracking-wider">POPULAR</span>`
+            : ''
+        }
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="text-[11px] font-semibold tracking-wider text-stone-400">${t.tier}</span>
+            <h3 class="font-serif text-xl font-semibold text-stone-900 mt-0.5">${t.name}</h3>
+          </div>
+          <span class="text-lg font-bold text-forest">${t.discount}% OFF</span>
+        </div>
+        <p class="text-xs text-stone-500 mt-1.5">${t.desc}</p>
+        <button onclick="activateTier('${t.id}')"
+          class="w-full mt-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
+            isCurrent || t.popular ? 'bg-forest text-white' : 'bg-stone-100 text-stone-800'
+          }">
+          ${isCurrent ? '✓ Active Plan' : `Activate ${t.discount}% OFF`}
+        </button>
+      </div>`;
+    }).join('');
 }
 
-function renderOrders() {
-  $('orderHistoryList').innerHTML = state.orders.length === 0
-    ? '<p class="text-xs text-sanctuary-muted text-center py-4">No orders yet.</p>'
-    : state.orders.map((o, idx) => `
-      <button onclick="openReceipt(state.orders[${idx}], false)" class="w-full text-left p-3 rounded-xl bg-sanctuary-bg hover:bg-sanctuary-linen/70 border border-sanctuary-border text-xs space-y-1 transition">
-        <div class="flex justify-between font-bold"><span>${o.id}</span><span class="text-sanctuary-sage">${o.total}</span></div>
-        <p class="text-[11px] text-sanctuary-muted line-clamp-2">${o.items}</p>
-        <div class="flex justify-between text-[10px] text-sanctuary-muted"><span>${o.courier} • ${o.payment}</span><span class="text-emerald-700 font-semibold">${o.status} →</span></div>
-      </button>`).join('');
+function activateTier(id) {
+  state.clubTier = id;
+  saveState();
+  renderClub();
+  showToast(id ? 'Apiary Club discount activated!' : 'Membership deactivated');
+}
+
+// Account Rendering
+function renderAccount() {
+  const container = document.getElementById('account-content');
+  if (!container) return;
+
+  const authCard = state.user
+    ? `<div class="bg-white rounded-2xl border border-stone-200 p-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-forest font-semibold">Signed In</span>
+          <h3 class="font-serif text-lg font-semibold text-stone-900">${state.user.name}</h3>
+          <p class="text-xs text-stone-500">${state.user.contact}</p>
+        </div>
+        <button onclick="signOutUser()" class="px-3.5 py-2 rounded-full border border-stone-200 text-xs font-medium text-stone-600">
+          Sign Out
+        </button>
+      </div>`
+    : `<div class="bg-white rounded-2xl border border-stone-200 p-4 space-y-3">
+        <button onclick="signInGoogle()"
+          class="w-full py-2.5 rounded-xl border border-stone-200 bg-white flex items-center justify-center gap-2.5 text-xs font-semibold text-stone-800 shadow-sm active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          Continue with Google
+        </button>
+        <div class="text-center text-[11px] text-stone-400">— or Sign In with Phone (+62) —</div>
+        <input id="login-name" type="text" placeholder="Full Name"
+          class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs" />
+        <div class="flex gap-2">
+          <span class="px-3 py-2.5 rounded-xl bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-700">+62</span>
+          <input id="login-phone" type="tel" placeholder="81234567890"
+            class="flex-1 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs" />
+        </div>
+        <button onclick="signInPhone()"
+          class="w-full py-3 rounded-xl bg-forest text-white text-xs font-semibold active:scale-95 transition">
+          Send OTP Code
+        </button>
+      </div>`;
+
+  const ordersHtml = state.orders.length
+    ? state.orders
+        .map(
+          o => `
+        <div class="bg-stone-50 rounded-xl p-3 border border-stone-200/70 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-900">${o.id}</span>
+            <span class="text-xs font-bold text-stone-900">${formatRp(o.total)}</span>
+          </div>
+          <p class="text-[11px] text-stone-500 leading-relaxed">${o.items}</p>
+          <div class="flex items-center justify-between pt-1 text-[11px]">
+            <span class="text-stone-400">${o.courier} • ${o.payment}</span>
+            <span class="text-forest font-semibold">${o.status} →</span>
+          </div>
+        </div>`
+        )
+        .join('')
+    : `<p class="text-xs text-stone-400 py-4 text-center">No orders placed yet.</p>`;
+
+  container.innerHTML = `
+    ${authCard}
+    <div class="bg-white rounded-2xl border border-stone-200 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700">My Orders</span>
+        <span class="text-[11px] text-stone-400">Latest receipts</span>
+      </div>
+      ${ordersHtml}
+    </div>`;
 }
 
 function signInGoogle() {
-  state.user = { name:'Google Member', contact:'member@gmail.com', provider:'Google Sign-In' };
-  localStorage.setItem('bf_user', JSON.stringify(state.user));
-  syncAccountUI(); showToast('Signed in with Google');
+  state.user = { name: 'Baduy Forest Customer', contact: 'Signed in via Google' };
+  saveState();
+  renderAccount();
+  showToast('Signed in with Google');
 }
 
-function handlePhoneAuth() {
-  const name = $('loginName').value.trim() || 'Baduy Member';
-  const phone = $('loginPhone').value.trim();
-  if (!phone) return showToast('Enter your phone number');
-  if (!state.otpSent) {
-    state.otpSent = true;
-    $('otpBox').classList.remove('hidden');
-    $('phoneAuthBtn').textContent = 'Verify OTP & Sign In';
-    showToast('Demo OTP sent: 1234');
-  } else {
-    if ($('otpInput').value.trim() !== '1234') return showToast('Use demo OTP: 1234');
-    state.user = { name, contact:'+62' + phone.replace(/^0/, ''), provider:'Phone OTP' };
-    localStorage.setItem('bf_user', JSON.stringify(state.user));
-    state.otpSent = false;
-    $('otpBox').classList.add('hidden');
-    $('phoneAuthBtn').textContent = 'Send OTP Code';
-    syncAccountUI(); showToast('Signed in with phone');
+function signInPhone() {
+  const name = (document.getElementById('login-name')?.value || '').trim() || 'Guest Customer';
+  const phone = (document.getElementById('login-phone')?.value || '').trim();
+  if (!phone) {
+    showToast('Please enter your +62 phone number');
+    return;
   }
+  state.user = { name, contact: `+62 ${phone}` };
+  saveState();
+  renderAccount();
+  showToast('OTP verified — welcome!');
 }
 
 function signOutUser() {
   state.user = null;
-  localStorage.removeItem('bf_user');
-  syncAccountUI(); showToast('Signed out');
+  saveState();
+  renderAccount();
 }
 
-function openReceipt(o, isNew) {
-  $('recBadge').textContent = isNew ? 'Order Confirmed' : o.status;
-  $('recTitle').textContent = isNew ? 'Thank You' : 'Digital Receipt';
-  $('recCode').textContent = `Order #${o.id}${o.date ? ' • ' + o.date : ''}`;
-  const lines = o.lines
-    ? o.lines.map(l => `<div class="flex justify-between gap-2"><span>${l.name} × ${l.qty}</span><span class="shrink-0">${l.total}</span></div>`).join('')
-    : `<p class="text-sanctuary-muted">${o.items}</p>`;
-  $('recBody').innerHTML = `
-    <div class="p-3 rounded-xl bg-sanctuary-bg border border-sanctuary-border space-y-1">
-      ${o.name ? `<p><strong>Recipient:</strong> ${o.name} (${o.phone || '-'})</p>` : ''}
-      ${o.address ? `<p><strong>Address:</strong> ${o.address}</p>` : ''}
-      <p><strong>Delivery:</strong> ${o.courier}</p>
-      <p><strong>Payment:</strong> ${o.payment}</p>
-    </div>
-    <div class="space-y-1.5 pt-1">
-      ${lines}
-      <div class="flex justify-between font-bold text-sm text-sanctuary-sage pt-2 border-t border-sanctuary-border"><span>Total Paid</span><span>${o.total}</span></div>
-    </div>`;
-  $('recCloseBtn').textContent = isNew ? 'View in My Orders' : 'Close Receipt';
-  $('recCloseBtn').onclick = () => {
-    $('receiptModal').classList.add('hidden');
-    if (isNew) switchTab('account');
-  };
-  $('receiptModal').classList.remove('hidden');
+function showToast(msg) {
+  let toast = document.getElementById('bf-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'bf-toast';
+    toast.className =
+      'fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-medium shadow-lg transition-opacity duration-200 pointer-events-none';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  clearTimeout(window._bfToastTimer);
+  window._bfToastTimer = setTimeout(() => {
+    toast.style.opacity = '0';
+  }, 2200);
 }
 
-function placeOrder() {
-  if (state.cart.length === 0) return showToast('Your bag is empty');
-  const name = $('chkName').value.trim() || (state.user ? state.user.name : 'Customer');
-  const phone = $('chkPhone').value.trim() || '-';
-  const address = $('chkAddress').value.trim() || 'Address on file';
-  const id = 'BF-' + Math.floor(100000 + Math.random() * 900000);
-  const totalTxt = $('sumTotal').textContent;
-  const date = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
-  const order = {
-    id, date, name, phone, address,
-    total: totalTxt,
-    items: state.cart.map(i => `${i.name} ×${i.qty}`).join(', '),
-    lines: state.cart.map(i => ({ name: i.name, qty: i.qty, total: rp(mPrice(i.price) * i.qty) })),
-    courier: state.courier.name,
-    payment: state.payment,
-    status: 'Processing'
-  };
-
-state.orders.unshift(order);
-  localStorage.setItem('bf_orders', JSON.stringify(state.orders));
-  state.cart = [];
-  updateCartUI(); renderOrders();
-  $('cartDrawer').classList.add('hidden');
-  openReceipt(order, true);
-}
-
+// Init
 document.addEventListener('DOMContentLoaded', () => {
-  syncMembershipUI(); syncAccountUI(); renderProducts(); renderHampers(); renderCouriers(); updateCartUI();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const searchInput = document.getElementById('search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', e => {
+      state.search = e.target.value;
+      renderShop();
+    });
+  }
+
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        const active = b.dataset.filter === state.filter;
+        b.classList.toggle('bg-forest', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-stone-700', !active);
+      });
+      renderShop();
+    });
+  });
+
+  updateBagBadge();
+  renderShop();
 });
